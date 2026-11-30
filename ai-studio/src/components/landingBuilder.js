@@ -1,11 +1,20 @@
 /* 핸디핏 4단계 시각 랜딩 빌더 · 3단 에디터 컨트롤러 (src/components/landingBuilder.js · 15KB 이하) */
 window.GOSU_LANDING_BUILDER = window.GOSU_HANDYFIT_EDITOR = (function () {
-  var LS_KEY = "gosu-handyfit-editor-v28";
+  var LS_KEY = "gosu-handyfit-editor-v29";
   function createEdForPreset(p, S) {
+    var IMP = window.GOSU_HF_IMPORTED || { byPreset: {}, bySlug: {} };
+    var imp = IMP.byPreset[p.id] || IMP.bySlug[p.slug || p.id] || {};
+    var slug = imp.slug || p.slug || ("gosutem-swim-" + String(p.id || "skip3").toLowerCase());
     return {
-      presetId: p.id, title: p.title || ((p.id === "LND-09" ? "CEA " : "고수템 ") + p.id.replace("LND-", "") + "_" + p.name.replace(/^방향\s*\d+\.\s*/, "")),
+      presetId: p.id,
+      slug: slug,
+      publicUrl: imp.publicUrl || p.publicUrl || ("https://www.handyfit.kr/p/" + slug),
+      editUrl: imp.editUrl || "",
+      formUrl: imp.formUrl || "https://www.handyfit.kr/f/c4771c9958e24cc4",
+      utms: imp.utms || [],
+      title: imp.title || p.title || p.headline || p.name,
       step: 2, viewport: "desktop", activeSecId: "", inspectTarget: "sec",
-      topNavOn: true, logoType: "글자", logoText: "", topNavCta: "무료 기준표 받기",
+      topNavOn: true, logoType: "글자", logoText: "고수템 (GOSUTEM)", topNavCta: imp.secs && imp.secs[0] && imp.secs[0].c ? imp.secs[0].c : "내 준비물 체크리스트 1초 저장",
       globalStyle: { presetId: "st-ocean", fontScale: "보통", btnHex: "#0284C7", bgHex: "#F8FAFC", fgHex: "#0F172A", accHex: "#0C3C78" },
       showFloatingBar: false, floatMode: "text", showImgPicker: false, imgModalTab: "catalog", aiImgStyle: "실사 사진(정물)",
       showLayoutPopover: true, showAiRewriteDrawer: false, aiRewriteDir: "scene", aiCustomPrompt: "", aiQuota: 10, aiDoneBadge: true,
@@ -17,10 +26,10 @@ window.GOSU_LANDING_BUILDER = window.GOSU_HANDYFIT_EDITOR = (function () {
 
   function resolvePreset(state, H) {
     var id = state.selectedLandingId;
-    var p = H.landingPresets10.find(function (l) { return l.id === id; });
+    var p = H.landingPresets10.find(function (l) { return l.id === id || l.slug === id; });
     if (p) return p;
     var imp = window.GOSU_HF_IMPORTED && window.GOSU_HF_IMPORTED.bySlug[id];
-    if (imp) return { id: imp.slug, slug: imp.slug, name: imp.title, title: imp.title, imported: true };
+    if (imp) return { id: imp.slug, slug: imp.slug, publicUrl: imp.publicUrl, name: imp.title, title: imp.title, imported: true };
     return H.landingPresets10[0];
   }
 
@@ -49,17 +58,24 @@ window.GOSU_LANDING_BUILDER = window.GOSU_HANDYFIT_EDITOR = (function () {
     var FB = window.GOSU_FORM_BUILDER, SH = window.GOSU_LANDING_SHAPES, ed = ensureEditorState(state, H);
     if (FB) FB.ensureData(state, H);
     var body = (ed.step === 1 && FB) ? FB.renderStep1Idea(state, H, ed) : (ed.step === 3 && FB) ? FB.renderStep3Form(state, H) : (ed.step === 4 && FB) ? FB.renderStep4Publish(state, H, ed) : SH.renderStep2VisualCanvas(state, H, ed);
+    var coreIds = ["LND-01", "LND-02", "LND-03", "LND-10"];
+    var core4 = coreIds.map(function (cid) { return H.landingPresets10.find(function (x) { return x.id === cid; }); }).filter(Boolean);
+    var rest6 = H.landingPresets10.filter(function (x) { return coreIds.indexOf(x.id) === -1; });
 
     mount.innerHTML = (FB ? FB.renderSiteBar(state, H) : '') +
-      '<div class="hf-top-header"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<div class="hf-top-header"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
       '<input type="text" id="hf-page-title-in" class="hf-title-input" value="' + ed.title.replace(/"/g, "&quot;") + '" />' +
       '<select id="hf-preset-sel" class="hf-preset-select">' +
-      '<optgroup label="고수템 핵심 10선 (핸디핏 실데이터 연동)">' +
-      H.landingPresets10.map(function (p) { return '<option value="' + p.id + '" ' + (p.id === ed.presetId ? "selected" : "") + '>[' + p.id + '] ' + p.name + '</option>'; }).join("") +
+      '<optgroup label="★ 핸디핏 v2.0 실게시 랜딩 4종 (skip3·ab01·budget5·expert10)">' +
+      core4.map(function (p) { return '<option value="' + p.id + '" ' + (p.id === ed.presetId ? "selected" : "") + '>' + p.name + ' (/p/' + p.slug + ')</option>'; }).join("") +
+      '</optgroup><optgroup label="확장 니치·사업부 랜딩 6종 (04~09)">' +
+      rest6.map(function (p) { return '<option value="' + p.id + '" ' + (p.id === ed.presetId ? "selected" : "") + '>[' + p.id + '] ' + p.name + '</option>'; }).join("") +
       '</optgroup>' +
-      (window.GOSU_HF_IMPORTED ? '<optgroup label="실제 핸디핏 생성 원본 (추가 11종)">' + window.GOSU_HF_IMPORTED.list.filter(function (x) { return !x.presetId; }).map(function (x) { return '<option value="' + x.slug + '" ' + (x.slug === ed.presetId ? "selected" : "") + '>[실사] ' + x.title + '</option>'; }).join("") + '</optgroup>' : '') +
-      '</select></div>' +
-      '<div class="hf-stepper">' + [{ n: 1, l: "아이디어 정리" }, { n: 2, l: "페이지 만들기" }, { n: 3, l: "폼 연결" }, { n: 4, l: "게시" }].map(function (st) {
+      (window.GOSU_HF_IMPORTED ? '<optgroup label="실제 핸디핏 추가 아카이브 원본 (11종)">' + window.GOSU_HF_IMPORTED.list.filter(function (x) { return !x.presetId; }).map(function (x) { return '<option value="' + x.slug + '" ' + (x.slug === ed.presetId ? "selected" : "") + '>[실사] ' + x.title + ' (' + x.slug + ')</option>'; }).join("") + '</optgroup>' : '') +
+      '</select>' +
+      (ed.publicUrl ? '<a class="btn-sm" href="' + ed.publicUrl + '" target="_blank" rel="noopener" title="핸디핏 실제 공개 페이지 열기">↗ ' + ed.publicUrl.replace("https://www.", "") + '</a>' : '') +
+      '</div>' +
+      '<div class="hf-stepper">' + [{ n: 1, l: "랜딩 목록·초안" }, { n: 2, l: "페이지 만들기" }, { n: 3, l: "폼 연결" }, { n: 4, l: "게시·URL" }].map(function (st) {
         var done = st.n < ed.step, cur = st.n === ed.step;
         return '<button type="button" class="hf-step-item ' + (cur ? "current" : "") + '" data-hf-act="set-step" data-val="' + st.n + '"><span class="hf-step-dot ' + (done || cur ? "done" : "") + '">' + (done ? "✓" : st.n) + '</span><span>' + st.l + '</span></button>';
       }).join('<span class="hf-step-line"></span>') + '</div></div>' + body;
@@ -89,9 +105,11 @@ window.GOSU_LANDING_BUILDER = window.GOSU_HANDYFIT_EDITOR = (function () {
     var onEl = function (id, ev, fn) { var el = document.getElementById(id); if (el) el[ev] = fn; }, rr = function () { saveEd(ed); render(state, H, copyText, toast); };
     onEl("hf-page-title-in", "oninput", function (e) { ed.title = e.target.value; saveEd(ed); });
     onEl("hf-preset-sel", "onchange", function (e) {
+      var curStep = ed.step || 2;
       pushH(state, ed); state.selectedLandingId = e.target.value;
-      var p = H.landingPresets10.find(function (l) { return l.id === state.selectedLandingId; }) || H.landingPresets10[0];
-      state.hfEd = createEdForPreset(p, S); saveEd(state.hfEd); render(state, H, copyText, toast);
+      var p = resolvePreset(state, H);
+      state.hfEd = createEdForPreset(p, S); state.hfEd.step = curStep === 1 ? 2 : curStep;
+      saveEd(state.hfEd); render(state, H, copyText, toast);
     });
     onEl("hf-pady-range", "oninput", function (e) { aSec.padY = Number(e.target.value); rr(); });
     onEl("hf-custom-bg-color", "oninput", function (e) { aSec.bg = e.target.value; aSec.bgLabel = "직접"; aSec.fg = "#FFFFFF"; aSec.headColor = "#FFFFFF"; rr(); });

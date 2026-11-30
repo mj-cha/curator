@@ -158,15 +158,17 @@ window.GOSU_STUDIO_VIEWS = (function () {
   }
 
   function renderUtmPanel(state, H, E) {
-    var list = H.utmLinks.filter(function (u) { return matchBiz(u, state.bizUnit); });
+    var list = H.utmLinks.filter(function (u) { return matchBiz(u, state.bizUnit) || (state.bizUnit === "mkt" && u.isHf8); });
     if (!list.length) list = H.utmLinks;
     var tbody = $("utm-table-body");
     if (tbody) {
       tbody.innerHTML = list.map(function (u) {
-        return '<tr><td><b>' + u.channel + '</b><br><small>' + u.campaign + '</small></td>' +
-          '<td><code>' + u.shortUrl + '</code><br><small class="muted-url">' + u.gosutemUtm + '</small></td>' +
+        var lUrl = u.landingUrl || u.shortUrl;
+        return '<tr><td><b>' + u.channel + '</b>' + (u.isHf8 ? ' <span class="badge-accent">v2.0 실발급</span>' : '') + '<br><small><code>' + u.campaign + '</code></small></td>' +
+          '<td><code>' + u.shortUrl + '</code><br><small class="muted-url">연결 랜딩: ' + lUrl + (u.formUrl ? ' · 설문 연결됨' : '') + '</small></td>' +
           '<td class="num">' + u.visits + '</td><td class="num">' + u.applies + '</td><td class="num"><b>' + u.convPct + '%</b></td>' +
           '<td><button type="button" class="btn-sm" data-copy-utm="' + u.shortUrl + '">복사</button> ' +
+          '<a class="btn-sm" href="' + u.shortUrl + '" target="_blank" rel="noopener">열기↗</a> ' +
           '<button type="button" class="btn-sm" data-qr-utm="' + u.id + '">QR</button></td></tr>';
       }).join("");
     }
@@ -175,7 +177,7 @@ window.GOSU_STUDIO_VIEWS = (function () {
     var qrBox = $("utm-qr-box");
     if (qrBox && qrTarget) {
       qrBox.innerHTML = E.buildQrSvg(qrTarget.shortUrl, 168) +
-        '<div class="qr-meta"><strong>' + qrTarget.channel + ' (' + qrTarget.campaign + ')</strong><p>' + qrTarget.shortUrl + '</p></div>';
+        '<div class="qr-meta"><strong>' + qrTarget.channel + ' (' + qrTarget.campaign + ')</strong><p>' + qrTarget.shortUrl + '<br><small>' + (qrTarget.landingUrl || "") + '</small></p></div>';
     }
 
     var dropBody = $("survey-dropoff-body");

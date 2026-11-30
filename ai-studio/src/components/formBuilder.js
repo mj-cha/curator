@@ -1,11 +1,35 @@
-/* 핸디핏 멀티 홈페이지 CMS & 10유형 20문항 설문 빌더·이탈 분석 & 15개국어·OG/도메인 관리 (src/components/formBuilder.js · 15KB 이하) */
+/* 핸디핏 멀티 홈페이지 CMS & 10유형 20문항 설문 빌더·이탈 분석 & 실게시 랜딩 4종 카드 관리 (src/components/formBuilder.js · 15KB 이하) */
 window.GOSU_FORM_BUILDER = (function () {
-  var SITES_KEY = "gosu-erp-sites-v1", FORMS_KEY = "gosu-erp-forms-v1", CARDS_KEY = "gosu-erp-landing-cards-v1";
+  var SITES_KEY = "gosu-erp-sites-v2", FORMS_KEY = "gosu-erp-forms-v2", CARDS_KEY = "gosu-erp-landing-cards-v2";
   var Q_TYPES_10 = ["이름", "이메일", "연락처(이탈방어)", "주소", "단답형", "장문형", "객관식 (하나)", "객관식 (여러 개)", "척도 (1~5점)", "파일 첨부"];
 
   function loadJson(k, fb) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); if (Array.isArray(v) && v.length) return v; } catch (e) {} return JSON.parse(JSON.stringify(fb || [])); }
   function saveJson(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {} }
   function fbBtn(act, lbl, cls, val, ex) { return '<button type="button" class="' + (cls || "btn-sm") + '" data-fb-act="' + act + '"' + (val !== undefined ? ' data-val="' + val + '"' : '') + (ex || '') + '>' + lbl + '</button>'; }
+
+  function buildSeedCards(H) {
+    var order = ["LND-01", "LND-02", "LND-03", "LND-10", "LND-04", "LND-05", "LND-08", "LND-09"];
+    var stats = [[168, 25], [124, 18], [119, 17], [92, 15], [64, 9], [58, 8], [74, 11], [61, 9]];
+    var IMP = window.GOSU_HF_IMPORTED || { byPreset: {} };
+    return order.map(function (id, i) {
+      var p = (H.landingPresets10 || []).find(function (x) { return x.id === id; }) || {};
+      var imp = IMP.byPreset[id] || {};
+      var slug = imp.slug || p.slug || ("gosutem-swim-" + id.toLowerCase());
+      return {
+        id: "CRD-" + id, presetId: id, isCore4: i < 4,
+        siteId: id === "LND-09" ? "site-cea" : id === "LND-08" ? "site-curator" : "site-gosutem",
+        roleLabel: p.priority || "실게시 랜딩",
+        title: imp.title || p.headline || p.name || slug,
+        slug: slug,
+        publicUrl: imp.publicUrl || p.publicUrl || ("https://www.handyfit.kr/p/" + slug),
+        formId: id === "LND-09" ? "FRM-CEA-01" : "FRM-GOSU-01",
+        formUrl: imp.formUrl || "https://www.handyfit.kr/f/c4771c9958e24cc4",
+        heroImg: imp.heroImg || "",
+        utms: imp.utms || [],
+        published: true, visits: stats[i][0], applies: stats[i][1]
+      };
+    });
+  }
 
   function ensureData(state, H) {
     var SD = window.GOSU_FORMS_SEED || {};
@@ -16,12 +40,7 @@ window.GOSU_FORM_BUILDER = (function () {
     if (!state.hfFormTab) state.hfFormTab = "edit";
     if (!state.hfManageTab) state.hfManageTab = "pub";
     if (!state.hfTranslatedLangs) state.hfTranslatedLangs = ["ko"];
-    if (!state.hfCards) {
-      var seed = (H.landingPresets10 || []).slice(0, 6).map(function (p, i) {
-        return { id: "CRD-" + p.id, presetId: p.id, siteId: p.id === "LND-09" ? "site-cea" : p.id === "LND-08" ? "site-curator" : "site-gosutem", title: p.name, slug: "gosutem-swim-" + p.id.toLowerCase(), published: i < 4, formId: p.id === "LND-09" ? "FRM-CEA-01" : "FRM-GOSU-01", visits: 142 - i * 16, applies: 22 - i * 3 };
-      });
-      state.hfCards = loadJson(CARDS_KEY, seed);
-    }
+    if (!state.hfCards) state.hfCards = loadJson(CARDS_KEY, buildSeedCards(H));
   }
 
   function calcFormDropoff(form) {
@@ -47,19 +66,32 @@ window.GOSU_FORM_BUILDER = (function () {
     var cards = state.hfCards.filter(function (c) { return c.siteId === cur.id; });
     if (!cards.length) cards = state.hfCards;
 
-    return '<div class="studio-workspace"><div class="panel-card"><div class="panel-head"><h2>1단계-A · ' + cur.name + ' 페이지 골라서 고치기</h2></div><div class="hf-order-list">' +
+    return '<div class="studio-workspace"><div class="panel-card"><div class="panel-head"><h2>1단계-A · 핸디핏 실게시 랜딩 4종 & 페이지 관리</h2><span class="badge-accent">설문 직결: /f/c4771c9958e24cc4</span></div><div class="hf-order-list">' +
       cards.map(function (c) {
-        var conv = c.visits ? ((c.applies / c.visits) * 100).toFixed(1) : "0.0", url = "https://" + cur.domain + "/p/" + c.slug;
-        return '<div class="step-box" style="background:#FFF"><div class="panel-head"><div><span class="badge-accent">' + (c.published ? "● 공개" : "○ 비공개") + '</span> <strong>' + c.title + '</strong></div><span class="badge-sub">' + c.visits + '방문 · ' + c.applies + '신청 (' + conv + '%)</span></div><small><code>' + url + '</code> · 설문: <b>' + c.formId + '</b></small><div class="btn-row">' +
-          fbBtn("open-card-editor", "✏️ 고치기(2단계) →", "btn-sm cs-btn-green", c.presetId) + fbBtn("toggle-card-pub", c.published ? "비공개" : "공개", "btn-sm", c.id) + fbBtn("clone-card", "1초 복제", "btn-sm", c.id) + fbBtn("copy-url", "복사", "btn-sm", url) + '</div></div>';
+        var conv = c.visits ? ((c.applies / c.visits) * 100).toFixed(1) : "0.0";
+        var url = c.publicUrl || ("https://" + cur.domain + "/p/" + c.slug);
+        var utmRow = (c.utms && c.utms.length) ? ('<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">' + c.utms.map(function (u) {
+          return '<button type="button" class="btn-sm" style="font-size:11px;background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF" data-fb-act="copy-url" data-val="' + u.url + '">🔗 ' + u.ch + ' (' + u.camp + '): ' + u.url.replace("https://www.", "") + ' 복사</button>';
+        }).join("") + '</div>') : '';
+        return '<div class="step-box" style="background:#FFF;border:' + (c.isCore4 ? '1.5px solid #93C5FD' : '1px solid #E2E8F0') + '">' +
+          '<div style="display:flex;gap:10px;align-items:flex-start">' +
+          (c.heroImg ? '<img src="' + c.heroImg + '" alt="' + c.slug + '" style="width:78px;height:58px;object-fit:cover;border-radius:6px;border:1px solid #E2E8F0;flex-shrink:0" />' : '') +
+          '<div style="flex:1;min-width:0"><div class="panel-head" style="margin-bottom:2px"><div><span class="badge-accent">' + (c.published ? "● 공개(HTTP 200)" : "○ 비공개") + '</span> <span class="badge-sub">' + (c.roleLabel || c.slug) + '</span><br><strong>' + c.title + '</strong></div><span class="badge-sub">' + c.visits + '방문 · ' + c.applies + '신청 (' + conv + '%)</span></div>' +
+          '<small>공개 주소: <code>' + url + '</code> · 연결 폼: <code>' + (c.formUrl || "FRM-GOSU-01") + '</code></small>' + utmRow +
+          '<div class="btn-row" style="margin-top:6px">' +
+          fbBtn("open-card-editor", "✏️ 섹션·카피 편집(2단계) →", "btn-sm cs-btn-green", c.presetId) +
+          '<a class="btn-sm" href="' + url + '" target="_blank" rel="noopener">↗ 실제 공개 주소 열기</a>' +
+          fbBtn("copy-url", "공개 URL 복사", "btn-sm", url) +
+          fbBtn("toggle-card-pub", c.published ? "비공개" : "공개", "btn-sm", c.id) +
+          fbBtn("clone-card", "1초 복제", "btn-sm", c.id) + '</div></div></div></div>';
       }).join("") + '</div></div>' +
       '<div class="panel-card"><h2>1단계-B · 핵심 문구 4칸으로 새 초안 만들기</h2>' +
       '<label class="field-label">페이지 제목<input type="text" id="fb-idea-title" value="' + ed.title.replace(/"/g, "&quot;") + '" /></label>' +
       '<label class="field-label">첫 화면 고객 고민<textarea id="fb-idea-pain" rows="2">첫 달 사지 말아야 할 오리발·진한 미러수경·대용량 워시 3종 회피(2.5만 방어)</textarea></label>' +
       '<label class="field-label">해결 방법 및 절감 근거<textarea id="fb-idea-sol" rows="2">김민정 현직 수영강사 외 4명 교차 판정 · 신품+중고·0원 대안 3.1만 절감</textarea></label>' +
-      '<label class="field-label">신청 버튼 문구<input type="text" id="fb-idea-cta" value="무가입 체크리스트 1초 저장" /></label>' +
+      '<label class="field-label">신청 버튼 문구<input type="text" id="fb-idea-cta" value="내 준비물 체크리스트 1초 저장" /></label>' +
       '<div class="btn-row">' + fbBtn("generate-from-idea", "✨ 초안 만들고 2단계로 이동 →", "btn-pri") + '</div></div></div>' +
-      '<div class="hf-bottom-bar"><span>카드를 고르거나 초안을 적은 뒤 2단계로 이동하세요.</span><button type="button" class="hf-next-pill-btn" data-hf-act="set-step" data-val="2">다음: 2단계 화면 편집 →</button></div>';
+      '<div class="hf-bottom-bar"><span>랜딩 4종(skip3·ab01·budget5·expert10) 카드를 골라 2단계에서 섹션 카피와 사진을 바로 확인·편집하세요.</span><button type="button" class="hf-next-pill-btn" data-hf-act="set-step" data-val="2">다음: 2단계 화면 편집 →</button></div>';
   }
 
   function renderStep3Form(state, H) {
@@ -93,8 +125,8 @@ window.GOSU_FORM_BUILDER = (function () {
         '<div class="table-wrap"><table><thead><tr><th>구분</th><th>연락처</th><th>응답</th><th class="num">절감</th></tr></thead><tbody>' +
         res.slice(0, 6).map(function (r) { return '<tr><td><b>' + (r.kind || r.role) + '</b></td><td>' + r.contact + '</td><td>' + r.summary + '</td><td class="num"><b>' + Number(r.savedAmount || 31000).toLocaleString() + '원</b></td></tr>'; }).join("") + '</tbody></table></div></div></div>';
     } else {
-      var fUrl = "https://www.handyfit.kr/f/" + cur.id.toLowerCase();
-      tabBody = '<div class="studio-workspace"><div class="step-box"><strong>설문 단독 주소</strong><p><code>' + fUrl + '</code></p><div class="btn-row">' + fbBtn("copy-url", "복사", "btn-pri", fUrl) + '<button type="button" class="btn-sec" data-hf-act="set-step" data-val="4">4단계 게시 →</button></div></div><div class="qr-wrap">' + (E ? E.buildQrSvg(fUrl, 136) : '') + '<div><strong>설문 QR</strong><p>' + cur.title + '</p></div></div></div>';
+      var fUrl = cur.formUrl || ("https://www.handyfit.kr/f/" + cur.id.toLowerCase());
+      tabBody = '<div class="studio-workspace"><div class="step-box"><strong>설문 단독 주소 (핸디핏 4종 랜딩 공통 연결)</strong><p><code>' + fUrl + '</code></p><div class="btn-row">' + fbBtn("copy-url", "설문 주소 복사", "btn-pri", fUrl) + '<a class="btn-sec" href="' + fUrl + '" target="_blank" rel="noopener">↗ 실제 설문 열기</a><button type="button" class="btn-sec" data-hf-act="set-step" data-val="4">4단계 게시 →</button></div></div><div class="qr-wrap">' + (E ? E.buildQrSvg(fUrl, 136) : '') + '<div><strong>설문 QR</strong><p>' + cur.title + '</p></div></div></div>';
     }
 
     return '<div class="panel-card"><div class="panel-head"><div class="chip-row"><h2>3단계 · 설문 폼 고르기</h2><select id="fb-form-sel">' +

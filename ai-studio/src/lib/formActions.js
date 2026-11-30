@@ -10,7 +10,7 @@ window.GOSU_FORM_ACTIONS = function (fbBtn, state, H, copyText, toast, renderAll
   if (act === "pick-site") {
     state.hfActiveSiteId = val; var site = state.hfSites.find(function (s) { return s.id === val; });
     if (site && site.biz) state.bizUnit = site.biz;
-    var lid = val === "site-cea" ? "LND-09" : val === "site-curator" ? "LND-08" : "LND-04";
+    var lid = val === "site-cea" ? "LND-09" : val === "site-curator" ? "LND-08" : "LND-01";
     state.selectedLandingId = lid; state.hfActiveFormId = val === "site-cea" ? "FRM-CEA-01" : "FRM-GOSU-01";
     var stp = (state.hfEd && state.hfEd.step) || 2, p = H.landingPresets10.find(function (l) { return l.id === lid; }) || H.landingPresets10[0];
     if (LB && LB.createEdForPreset && S) { state.hfEd = LB.createEdForPreset(p, S); state.hfEd.step = stp; }

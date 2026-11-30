@@ -165,8 +165,8 @@ window.GOSU_STUDIO_ENGINE = (function () {
       "1. AI 종합 판정 (충족 / 방향성 신호 확인):",
       "   - 총 방문 " + totalVisits + "세션 중 CTA 클릭 " + totalClicks + "건(" + ctaRate + "%), 사전예약·체크리스트 신청 " + totalApplies + "건으로 전환율 " + conv + "%(목표 기준 5.0% 이상)를 달성했습니다.",
       "   - 특히 첫 화면에 구매 링크를 0개로 두고 '첫 달 사지 마 3가지(2만 5천 원 방어)'와 '김민정 현직 수영강사(생활스포츠지도사 2급) 외 4명 검수 배지'를 선노출한 A안이 3초 내 광고 의심을 해소하며 높은 신뢰도(척도 평균 4.6/5.0점, 긍정 88.9%)를 기록했습니다.",
-      "2. 채널별 유입·전환 성과 (UTM 5종 계측):",
-      "   - 동호회·카카오 단톡방(17.9%) 및 수영장 오프라인 QR(17.4%)의 신청 전환율이 가장 높고, 인스타 릴스(142방문)·네이버 블로그(115방문)·스레드(98방문)가 초기 유입 모수를 견인했습니다.",
+      "2. 채널별 유입·전환 성과 (핸디핏 v2.0 실발급 UTM 8종 & 전사 채널 계측):",
+      "   - 랜딩 1~4종(skip3·ab01·budget5·expert10)에 연결된 인스타 릴스·메타 광고·단톡방/DM 단축링크 8종(/l/7744e6ee 외 7종) 모두 목표 전환율(5.0%)을 상회했으며, 동호회 단톡방/DM(16.7%)과 메타·릴스가 초기 유입을 견인했습니다.",
       "3. 병목 구간 진단(로직 B-02·B-03) 및 자율 개선 조치:",
       "   - [섹션 도달률 B-03]: '" + maxDropSec.sec + "' 구간에서 직전 대비 " + maxDropSec.dropDelta + "%p 이탈이 발생하여, 2단→3단 사이에 '표준 모델명 1초 복사'와 '무가입 1탭 펼침'을 배치해 이탈을 방어했습니다.",
       "   - [설문 문항 이탈 B-02]: 설문 열람 " + survey.openedCount + "명 중 Q1~Q3 객관식 이탈은 6~10%로 낮았으나 Q4 연락처 입력에서 33.5% 이탈이 관찰되어, '로그인 없는 체크리스트 1초 저장'을 선제 제공하고 알림 신청을 선택형으로 개편했습니다.",
@@ -176,8 +176,10 @@ window.GOSU_STUDIO_ENGINE = (function () {
   }
 
   function exportShootingGuidePdf(curBrand, sc, toast) {
-    var rows = (sc.cuts || []).map(function (c) { return "<tr><td><b>CUT " + c.no + "</b><br>" + c.block + "</td><td><b>" + c.sub + "</b></td><td>" + c.loc + "</td><td>" + c.scene + "</td><td>" + c.intent + "</td></tr>"; }).join("");
-    var doc = "<!doctype html><html lang='ko'><head><meta charset='utf-8'><title>촬영가이드_" + curBrand.name + "</title></head><body><h1>🎬 촬영가이드 (" + curBrand.name + ")</h1><table border='1'><tbody>" + rows + "</tbody></table><script>window.onload=function(){if(window.print)window.print();};<\/script></body></html>";
+    var rows = (sc.cuts || []).map(function (c) {
+      return "<tr><td><b>CUT " + c.no + "</b>" + (c.time ? "<br><small>" + c.time + "</small>" : "") + "<br>" + c.block + "</td><td><b>" + String(c.sub || "").replace(/\n/g, "<br>") + "</b>" + (c.narration ? "<br><small>🎙️ " + c.narration + "</small>" : "") + "</td><td>" + (c.loc || "") + "</td><td>" + c.scene + "</td><td>" + c.intent + "</td></tr>";
+    }).join("");
+    var doc = "<!doctype html><html lang='ko'><head><meta charset='utf-8'><title>촬영가이드_" + (sc.title || curBrand.name) + "</title></head><body><h1>🎬 촬영가이드 (" + (sc.title || curBrand.name) + ")</h1><table border='1' cellpadding='6' cellspacing='0'><thead><tr><th>컷·시간</th><th>자막·대사</th><th>실물 소스</th><th>화면 연출</th><th>의도</th></tr></thead><tbody>" + rows + "</tbody></table><script>window.onload=function(){if(window.print)window.print();};<\/script></body></html>";
     if (typeof Blob !== "undefined" && typeof URL !== "undefined" && URL.createObjectURL) {
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([doc], { type: "text/html;charset=utf-8" }));

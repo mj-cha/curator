@@ -70,6 +70,8 @@ for (const rel of [
   "src/data/handyfitSectionsSeed.js",
   "src/data/handyfitFormsSeed.js",
   "src/data/handyfitGuideSeed.js",
+  "src/data/handyfitReels4Sets.js",
+  "src/data/handyfitReels4SetsB.js",
   "src/data/handyfitBrandScripts.js",
   "src/data/handyfitMetricsCopy.js",
   "src/data/erpFolderTreeSeed.js",
@@ -90,8 +92,11 @@ for (const rel of [
   "src/components/landingCanvas.js",
   "src/components/landingBuilder.js",
   "src/components/landingActions.js",
+  "src/components/contentPlanView.js",
   "src/components/guideAndContent.js",
   "src/components/erpFolderTree.js",
+  "src/data/imageLibrary.js",
+  "src/components/imageLibrary.js",
   "src/components/sideNav.js"
 ]) {
   const code = fs.readFileSync(path.join(rootDir, rel), "utf8");
@@ -122,9 +127,20 @@ assert.ok(LB && typeof LB.render === "function", "landingBuilder.js 로드 확�
 const BAN_RE = /\uC0DD\uC874|\uD544\uC218|\uAFC0\uD15C|\uAC15\uCD94|\uB300\uBC15|\uBB34\uC870\uAC74|\uB9D1\uC740 \uACE0\uB515/;
 assert.equal(ctx.window.GOSU_SHOPMY_DECKS.length, 3, "ShopMy 카드뉴스 3대 덱 로드 확인");
 assert.ok(ctx.window.GOSU_SHOPMY_CAROUSEL && typeof ctx.window.GOSU_SHOPMY_CAROUSEL.render === "function", "ShopMy 캐러셀 렌더러 로드 확인");
-for (const df of ["src/data/handyfitImported.js","src/data/handyfitImportedB.js","src/data/handyfitImportedC.js","src/data/handyfitImportedD.js","src/data/handyfitImportedE.js","src/data/handyfitImportedF.js","src/data/handyfitGuideSeed.js","src/data/robomdPrompts30.js","src/data/robomdPrompts30B.js","src/data/robomdPrompts30C.js","src/data/ceaCovers24.js","src/data/ceaCovers24B.js","src/data/shopmyDecksSeed.js","src/components/shopmyCarousel.js"]) {
+for (const df of ["src/data/handyfitImported.js","src/data/handyfitImportedB.js","src/data/handyfitImportedC.js","src/data/handyfitImportedD.js","src/data/handyfitImportedE.js","src/data/handyfitImportedF.js","src/data/handyfitLandings.js","src/data/handyfitGuideSeed.js","src/data/handyfitReels4Sets.js","src/data/handyfitReels4SetsB.js","src/data/handyfitBrandScripts.js","src/data/handyfitMetricsCopy.js","src/components/contentPlanView.js","src/data/robomdPrompts30.js","src/data/robomdPrompts30B.js","src/data/robomdPrompts30C.js","src/data/ceaCovers24.js","src/data/ceaCovers24B.js","src/data/shopmyDecksSeed.js","src/components/shopmyCarousel.js"]) {
   assert.equal(BAN_RE.test(fs.readFileSync(path.join(rootDir, df), "utf8")), false, `금지어 0건 확인: ${df}`);
 }
+for (const slug of ["gosutem-swim-skip3", "gosutem-swim-ab01", "gosutem-swim-budget5", "gosutem-swim-expert10"]) {
+  const row = ctx.window.GOSU_HF_IMPORTED.bySlug[slug];
+  assert.ok(row && row.publicUrl === `https://www.handyfit.kr/p/${slug}`, `실게시 랜딩 공개 주소 확인: ${slug}`);
+  assert.equal(JSON.stringify(row).includes("…"), false, `실게시 랜딩 말줄임 잘림 0건 확인: ${slug}`);
+}
+const hf8Codes = ["7744e6ee", "3b74f845", "da33e42e", "80e711cc", "a4ae50d9", "3a0b374d", "77bf4bd2", "d206b915"];
+for (const code of hf8Codes) {
+  assert.ok(H.utmLinks.some((u) => u.shortUrl === `https://www.handyfit.kr/l/${code}`), `핸디핏 v2.0 UTM 8종 확인: ${code}`);
+}
+assert.equal(GS.gosuReelSets.length, 4, "릴스 4세트 대본·촬영가이드 로드 확인");
+assert.equal(GS.gosuMetaAds4.length, 4, "메타 광고 카피 4세트 로드 확인");
 
 /* 1. landingBuilder.js & landingInspector.js & landingModals.js (7그룹 25배치 · 6대 모달 · AI 다시쓰기) 검증 */
 assert.equal(S.LAYOUT_GROUPS.length, 7, "랜딩 빌더: 배치 비주얼 팝오버 7대 카테고리(25개 배치) 로드 확인");
@@ -164,7 +180,9 @@ assert.equal(GS.guideSteps.length, 5, "가이드 모듈: 핸디핏 5단계 접�
 assert.equal(mockState.gcBrands.length, 4, "가이드 모듈: 전사 공통 브랜드 프로필 DB 4종 로드 확인");
 assert.equal(GS.imagePickerCatalog.length, 20, "공통 정물 이미지 피커: 유튜버 6종 + 핸디핏 실사 14종 카탈로그 20종 로드 확인");
 const shootPdfHtml = GC.exportShootingGuidePdf(mockState.gcBrands[0], mockState.gcScripts["BRD-GOSU"]);
-assert.ok(shootPdfHtml.includes("CUT 1") && shootPdfHtml.includes("window.print"), "가이드 모듈: 컷별 촬영가이드 인쇄용 PDF/HTML 시트 생성 확인");
+assert.ok(shootPdfHtml.includes("CUT 01") && shootPdfHtml.includes("window.print"), "가이드 모듈: 컷별 촬영가이드 인쇄용 PDF/HTML 시트 생성 확인");
+const cpHtml = ctx.window.GOSU_CONTENT_PLAN_VIEW.renderContent4Tabs({ ...mockState, gcContentTab: "meta" }, mockState.gcBrands[0], mockState.gcScripts["BRD-GOSU"]);
+assert.ok(cpHtml.includes("3b74f845") && cpHtml.includes("80e711cc") && cpHtml.includes("3a0b374d"), "콘텐츠 기획: 메타 광고 4세트 실UTM 렌더링 확인");
 
 /* 4. erpDbBridge.js (고수템 Admin.jsx #admin/customers 단일 고객원장 & PPTX) 검증 */
 const beforeCnt = DB.getCustomers().length;
