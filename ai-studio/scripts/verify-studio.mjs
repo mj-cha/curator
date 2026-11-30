@@ -57,6 +57,7 @@ for (const rel of [
   "src/data/robomdPrompts30C.js",
   "src/data/ceaCovers24.js",
   "src/data/ceaCovers24B.js",
+  "src/data/shopmyDecksSeed.js",
   "src/data/robomdVideoTemplates.js",
   "src/data/robomdDesignTemplates.js",
   "src/data/handyfitLandings.js",
@@ -77,6 +78,7 @@ for (const rel of [
   "src/lib/pptxAndApiEngine.js",
   "src/lib/erpDbBridge.js",
   "src/lib/formActions.js",
+  "src/components/shopmyCarousel.js",
   "src/components/csSlideDrawer.js",
   "src/components/contentStudioHub.js",
   "src/components/formBuilder.js",
@@ -118,7 +120,9 @@ assert.equal(R.imageTemplates.length, 66, "전사 AI 이미지 12선 + 로보엠
 assert.equal(H.landingPresets10.length, 10, "핸디핏 랜딩 10선 로드 확인");
 assert.ok(LB && typeof LB.render === "function", "landingBuilder.js 로드 확인");
 const BAN_RE = /\uC0DD\uC874|\uD544\uC218|\uAFC0\uD15C|\uAC15\uCD94|\uB300\uBC15|\uBB34\uC870\uAC74|\uB9D1\uC740 \uACE0\uB515/;
-for (const df of ["src/data/handyfitImported.js","src/data/handyfitImportedB.js","src/data/handyfitImportedC.js","src/data/handyfitImportedD.js","src/data/handyfitImportedE.js","src/data/handyfitImportedF.js","src/data/handyfitGuideSeed.js","src/data/robomdPrompts30.js","src/data/robomdPrompts30B.js","src/data/robomdPrompts30C.js","src/data/ceaCovers24.js","src/data/ceaCovers24B.js"]) {
+assert.equal(ctx.window.GOSU_SHOPMY_DECKS.length, 3, "ShopMy 카드뉴스 3대 덱 로드 확인");
+assert.ok(ctx.window.GOSU_SHOPMY_CAROUSEL && typeof ctx.window.GOSU_SHOPMY_CAROUSEL.render === "function", "ShopMy 캐러셀 렌더러 로드 확인");
+for (const df of ["src/data/handyfitImported.js","src/data/handyfitImportedB.js","src/data/handyfitImportedC.js","src/data/handyfitImportedD.js","src/data/handyfitImportedE.js","src/data/handyfitImportedF.js","src/data/handyfitGuideSeed.js","src/data/robomdPrompts30.js","src/data/robomdPrompts30B.js","src/data/robomdPrompts30C.js","src/data/ceaCovers24.js","src/data/ceaCovers24B.js","src/data/shopmyDecksSeed.js","src/components/shopmyCarousel.js"]) {
   assert.equal(BAN_RE.test(fs.readFileSync(path.join(rootDir, df), "utf8")), false, `금지어 0건 확인: ${df}`);
 }
 
