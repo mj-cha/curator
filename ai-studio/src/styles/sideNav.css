@@ -1,7 +1,8 @@
 /* 핸디핏형 접이식 좌측 메뉴 (src/styles/sideNav.css) */
 .app-shell { grid-template-columns: 212px minmax(0, 1fr); transition: grid-template-columns 0.18s ease; }
 .app-shell.sn-collapsed { grid-template-columns: 60px minmax(0, 1fr); }
-.sn-side { position: sticky; top: 0; height: 100vh; background: #F7F8FA; border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; padding: 14px 10px; overflow-x: hidden; overflow-y: auto; color: #334155; }
+.sn-side { position: sticky; top: 0; height: 100vh; background: #F7F8FA; border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; padding: 14px 10px; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; color: #334155; }
+.sn-side::-webkit-scrollbar { display: none; }
 .sn-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 14px; }
 .sn-logo { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sn-mark { font-size: 22px; font-weight: 900; color: #2563EB; letter-spacing: -0.07em; line-height: 1; width: 28px; text-align: center; font-style: italic; }
