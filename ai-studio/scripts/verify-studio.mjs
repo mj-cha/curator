@@ -4,6 +4,7 @@ import path from "node:path";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import { verifySupabase } from "./verify-supabase.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -16,7 +17,7 @@ function checkDir(dir) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       checkDir(full);
-    } else if (/\.(js|mjs|css|html|md|json)$/.test(entry.name)) {
+    } else if (/\.(js|mjs|css|html|md|json|sql)$/.test(entry.name)) {
       const stat = fs.statSync(full);
       const rel = path.relative(rootDir, full);
       if (stat.size > MAX_BYTES) {
@@ -78,8 +79,10 @@ for (const rel of [
   "src/data/erpFolderTreeExtra.js",
   "src/lib/studioEngine.js",
   "src/lib/pptxAndApiEngine.js",
+  "src/lib/erpSupabaseClient.js",
   "src/lib/erpDbBridge.js",
   "src/lib/formActions.js",
+  "src/lib/shopmyTagMatcher.js",
   "src/components/shopmyCarousel.js",
   "src/components/csSlideDrawer.js",
   "src/components/contentStudioHub.js",
@@ -204,6 +207,8 @@ assert.equal(hfFolder.isPhotoArchive, true, "사진 아카이빙: 고수템 06. 
 assert.equal(hfFolder.photoGallery.length, 8, "사진 아카이빙: 핸디핏 실물 플랫레이 생성 이미지 8종 내부 갤러리 로드 확인");
 const archivedItem = FT.archiveCurrentHandyfitToGosu(mockState, H);
 assert.ok(archivedItem.stdName.includes("v2.1(2026."), "네이밍 규칙: 핸디핏 실시간 아카이빙 시 v1.x(2026.xx.xx) 표준 네이밍 자동 부여 확인");
+
+verifySupabase(rootDir, ctx, store);
 
 console.log("PASS  [핸디핏 3대 빌더 + 좌측 네비게이션 내부 폴더 트리·사진 아카이빙 + #admin 단일 DB 통합 테스트] ALL PASS");
 

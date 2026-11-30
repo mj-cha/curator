@@ -1,6 +1,6 @@
 /* 스튜디오 스크립트 순서 로더 · 매번 최신본을 받도록 버전 꼬리표를 붙임 (src/boot.js) */
 (function () {
-  var V = "34";
+  var V = "36";
   var files = [
     "data/contentStudioPpt.js", "data/pptRealDecks.js", "data/contentStudioMiri.js", "data/contentStudioRobo.js",
     "data/robomdImageTemplates.js", "data/robomdPrompts30.js", "data/robomdPrompts30B.js", "data/robomdPrompts30C.js",
@@ -10,7 +10,7 @@
     "data/handyfitSectionsSeed.js", "data/handyfitFormsSeed.js",
     "data/handyfitGuideSeed.js", "data/handyfitReels4Sets.js", "data/handyfitReels4SetsB.js", "data/handyfitBrandScripts.js", "data/handyfitMetricsCopy.js",
     "data/erpFolderTreeSeed.js", "data/erpFolderTreeExtra.js",
-    "lib/studioEngine.js", "lib/pptxAndApiEngine.js", "lib/erpDbBridge.js", "lib/formActions.js",
+    "lib/studioEngine.js", "lib/pptxAndApiEngine.js", "lib/erpSupabaseClient.js", "lib/erpDbBridge.js", "lib/formActions.js", "lib/shopmyTagMatcher.js",
     "components/canvasRenderer.js", "components/shopmyCarousel.js", "components/csSlideDrawer.js", "components/contentStudioHub.js",
     "components/formBuilder.js", "components/formPublish.js", "components/landingInspector.js", "components/landingPanels.js",
     "components/landingModals.js", "components/landingShapes.js", "components/landingCanvas.js",

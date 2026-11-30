@@ -4,7 +4,7 @@
 - 작성: 01 기획 CTO · 06 감사관 합동
 - 대상 저장소: `C:\AI_Studio\ai-solution-studio` (라이브: `https://mj-cha.github.io/curator/ai-studio/`)
 - 연동 저장소: 고수템 본체(`C:\Users\aweth\Documents\gosutem`) · CEA 교육(`cea-site`) · 단일 Supabase(`usirmfzwcetzfjjoogtt.supabase.co`)
-- 상태: **설계안 결재 대기** (대표님 1안/2안/3안 선택 직후 SQL 실행 및 `erpDbBridge.js` 직결 착수)
+- 상태: **1안 승인 · 3대 조건(관리자 이메일 화이트리스트 · 일별 합산 90일 정리 · 기존 리드 이관) 실서버 구축 및 PostgREST 실측 통과** (`dev` 반영 완료 · 라이브 배포 결재 대기)
 
 ---
 

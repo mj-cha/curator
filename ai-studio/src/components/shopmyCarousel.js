@@ -163,15 +163,7 @@ window.GOSU_SHOPMY_CAROUSEL = (function () {
   }
 
   function exportProductDirectHtml(deck, toast) {
-    var cards = (deck.items || []).map(function (it) {
-      return '<a href="' + it.url + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#FFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none;color:#141413;margin-bottom:8px"><div><b>' + it.no + '. ' + it.brand + ' ' + it.name + '</b><div style="font-size:12px;color:#64748B">' + it.proof + ' · ' + it.price + '</div></div><span style="background:#0F4C81;color:#FFF;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700">바로가기↗</span></a>';
-    }).join("");
-    var doc = "<!doctype html><html lang='ko'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + deck.title + "</title></head><body style='margin:0;background:#F8F8F6;font-family:sans-serif;padding:24px'><div style='max-width:520px;margin:0 auto'><h1 style='font-size:20px'>" + deck.title + "</h1><p style='color:#475569;font-size:13px'>제품 최저가 직결 보드</p>" + cards + "</div></body></html>";
-    if (typeof Blob !== "undefined" && URL.createObjectURL) {
-      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], { type: "text/html;charset=utf-8" }));
-      a.download = "gosutem-shopmy-" + deck.id.toLowerCase() + ".html"; a.click();
-    }
-    if (toast) toast("제품직결 HTML 저장 완료");
+    if (window.GOSU_SHOPMY_MATCHER) window.GOSU_SHOPMY_MATCHER.exportProductDirectHtml(deck, toast);
   }
 
   function getDeck(state) {
@@ -186,30 +178,32 @@ window.GOSU_SHOPMY_CAROUSEL = (function () {
     state.shopmyDeckId = deck.id;
     if (typeof state.shopmySlideIdx !== "number") state.shopmySlideIdx = 0;
 
-    var slideNames = ["1·AI 다인종 표지", "2·01~05 플랫레이", "3·근거 스캐터 A", "4·근거 스캐터 B", "5·제품직결 엔딩"];
+    var TM = window.GOSU_SHOPMY_MATCHER;
+    var slideNames = ["1·대표 모델 표지", "2·01~05 플랫레이", "3·근거 스캐터 A", "4·근거 스캐터 B", "5·고수템 직결 엔딩"];
     var pinHtml = (state.shopmySlideIdx >= 1 && state.shopmySlideIdx <= 3) ? (
-      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><span style="font-size:11.5px;color:#64748B;font-weight:700">제품 직결:</span>' +
+      '<div class="chip-row" style="margin-top:8px"><span class="badge-sub">고수템 직결:</span>' +
       deck.items.map(function (it) {
-        return '<button type="button" class="btn-sm" data-sm-copy-url="' + it.no + '" title="' + it.url + '">🔗 ' + it.no + ' ' + it.brand + '</button>';
+        return '<button type="button" class="btn-sm" data-sm-copy-url="' + it.no + '" title="' + it.url + '">🔗' + it.no + ' ' + it.brand + '</button>';
       }).join("") + '</div>'
     ) : "";
+    var tagHtml = TM ? TM.renderTagPickerHtml(deck, state.smTag || (deck.hashtags && deck.hashtags[0]), state.smSlot || "cover") : "";
 
     mount.innerHTML =
-      '<div class="studio-workspace"><div><div class="panel-card"><div class="panel-head"><h2>ShopMy 5장 카드뉴스</h2><span class="badge-accent">내장 엔진 · 제품직결</span></div>' +
-      '<div class="chip-row" style="margin-bottom:8px">' + decks.map(function (d) {
+      '<div class="studio-workspace"><div><div class="panel-card"><div class="panel-head"><h2>ShopMy 5장 카드뉴스</h2><span class="badge-accent">해시태그 매칭 · 고수템 직결</span></div>' +
+      '<div class="chip-row">' + decks.map(function (d) {
         return '<button type="button" class="chip-btn ' + (d.id === deck.id ? "active" : "") + '" data-sm-deck="' + d.id + '">' + d.id + ' · ' + d.coverLabel + '</button>';
-      }).join("") + '</div><div class="cs-seg" style="margin-bottom:10px">' + slideNames.map(function (nm, idx) {
+      }).join("") + '</div><div class="cs-seg">' + slideNames.map(function (nm, idx) {
         return '<button type="button" class="' + (state.shopmySlideIdx === idx ? "active" : "") + '" data-sm-slide="' + idx + '">' + nm + '</button>';
       }).join("") + '</div><label class="field-label">표지 영문 배지<input type="text" id="sm-cover-label" value="' + deck.coverLabel + '" /></label>' +
       '<label class="field-label">표지 부제<input type="text" id="sm-cover-sub" value="' + deck.coverSub + '" /></label>' +
-      '<label class="field-label">인스타 제품직결 캡션<textarea id="sm-caption-in" rows="4">' + deck.caption + '</textarea></label><div class="btn-row">' +
+      '<label class="field-label">인스타 고수템 직결 캡션<textarea id="sm-caption-in" rows="4">' + deck.caption + '</textarea></label><div class="btn-row">' +
       '<button type="button" class="btn-pri" data-sm-act="dl-one">📥 현재 장 PNG</button>' +
       '<button type="button" class="btn-sec cs-btn-green" data-sm-act="dl-all">📦 5장 전체 PNG</button>' +
       '<button type="button" class="btn-sec" data-sm-act="copy-cap">📋 캡션 복사</button>' +
-      '<button type="button" class="btn-sec" data-sm-act="dl-html">🔗 직결 HTML</button></div>' + pinHtml + '</div>' +
-      '<div class="panel-card"><div class="panel-head"><h3>01~05 제품 직결 링크</h3></div><div class="table-wrap"><table><thead><tr><th>#</th><th>브랜드·품목</th><th>고수 근거</th><th>가격</th><th>링크</th></tr></thead><tbody>' +
+      '<button type="button" class="btn-sec" data-sm-act="dl-html">🔗 고수템 보드</button></div>' + pinHtml + tagHtml + '</div>' +
+      '<div class="panel-card"><div class="panel-head"><h3>01~05 고수템 직결 링크</h3></div><div class="table-wrap"><table><thead><tr><th>#</th><th>브랜드·품목</th><th>고수 근거</th><th>가격</th><th>고수템</th></tr></thead><tbody>' +
       deck.items.map(function (it) {
-        return '<tr><td><b>' + it.no + '</b></td><td><b>' + it.brand + '</b> ' + it.name + '</td><td><i>' + it.proof + '</i></td><td>' + it.price + '</td><td><a href="' + it.url + '" target="_blank" rel="noopener">열기↗</a></td></tr>';
+        return '<tr><td><b>' + it.no + '</b></td><td><b>' + it.brand + '</b> ' + it.name + '</td><td><i>' + it.proof + '</i></td><td>' + it.price + '</td><td><a href="' + it.url + '" target="_blank" rel="noopener">고수템↗</a></td></tr>';
       }).join("") + '</tbody></table></div></div></div>' +
       '<div class="panel-card"><div class="panel-head"><h2>미리보기 (1080×1350)</h2><span class="badge-sub">' + slideNames[state.shopmySlideIdx] + '</span></div>' +
       '<div class="canvas-box"><canvas id="cv-shopmy-studio" class="preview-cv" width="1080" height="1350"></canvas></div></div></div>';
@@ -226,6 +220,18 @@ window.GOSU_SHOPMY_CAROUSEL = (function () {
         if (dk) { ctxState.shopmyDeckId = dk.getAttribute("data-sm-deck"); render(ctxState, ctxCopy, ctxToast); return; }
         var sl = e.target.closest("[data-sm-slide]");
         if (sl) { ctxState.shopmySlideIdx = Number(sl.getAttribute("data-sm-slide")); render(ctxState, ctxCopy, ctxToast); return; }
+        var tg = e.target.closest("[data-sm-tag]");
+        if (tg) { ctxState.smTag = tg.getAttribute("data-sm-tag"); render(ctxState, ctxCopy, ctxToast); return; }
+        var ss = e.target.closest("[data-sm-slot]");
+        if (ss) { ctxState.smSlot = ss.getAttribute("data-sm-slot"); render(ctxState, ctxCopy, ctxToast); return; }
+        var ap = e.target.closest("[data-sm-apply]");
+        if (ap && window.GOSU_SHOPMY_MATCHER) {
+          var cd = getDeck(ctxState);
+          if (window.GOSU_SHOPMY_MATCHER.applyPickedImage(cd, ctxState.smSlot || "cover", ap.getAttribute("data-sm-apply"))) {
+            render(ctxState, ctxCopy, ctxToast); if (ctxToast) ctxToast("사진 교체 완료");
+          }
+          return;
+        }
         var cp = e.target.closest("[data-sm-copy-url]");
         if (cp) {
           var no = cp.getAttribute("data-sm-copy-url"), d = getDeck(ctxState);
