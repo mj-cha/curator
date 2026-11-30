@@ -38,7 +38,7 @@
 <div data-studio-view="image" hidden>
 <div class="studio-workspace"><div>
 <div class="panel-card"><div class="panel-head"><h2>2단계 · 실물 정물 사진 (인물 0%)</h2>
-<div class="chip-row"><button class="chip-btn active" data-img-filter="all">전체(12)</button><button class="chip-btn" data-img-filter="gosutem">고수템(7)</button><button class="chip-btn" data-img-filter="beauty">뷰티(2)</button><button class="chip-btn" data-img-filter="tech">CEA·테크(3)</button></div></div><div id="img-tpl-grid" class="tpl-grid"></div></div>
+<div class="chip-row"><button class="chip-btn active" data-img-filter="all">전체(66)</button><button class="chip-btn" data-img-filter="gosutem">고수템(7)</button><button class="chip-btn" data-img-filter="cea">CEA 표지(24)</button><button class="chip-btn" data-img-filter="robomd30">로보엠디 30종</button><button class="chip-btn" data-img-filter="beauty">뷰티(2)</button><button class="chip-btn" data-img-filter="tech">테크(3)</button></div></div><div id="img-tpl-grid" class="tpl-grid"></div></div>
 <div class="panel-card"><div class="panel-head"><h2>구도 · 비율 · 옵션</h2></div>
 <div class="form-grid">
 <label>구도<select id="img-angle-sel"><option value="탑뷰(Flat-lay)">탑뷰 (Flat-lay)</option><option value="라벨 초접사">라벨 접사</option><option value="정면 분할">좌우 분할</option><option value="측면 45°">측면 45°</option></select></label>
@@ -49,7 +49,7 @@
 <div class="form-grid"><label>엔진<select id="img-api-provider"><option value="local_flatlay">무료 정물 캔버스</option><option value="gemini_imagen">Gemini Imagen 3</option><option value="openai_gpt_image">OpenAI gpt-image-1</option></select></label><label>API 키<input type="password" id="img-api-key" /></label></div>
 <label class="field-label">지시문<textarea id="img-prompt-output" class="code-box" rows="2" readonly></textarea></label>
 <div class="btn-row"><button class="btn-pri" id="btn-gen-api-image">✨ 사진 그리기</button><button class="btn-sec" id="btn-dl-image">📥 PNG 저장</button><button class="btn-sec" id="btn-copy-img-prompt">복사</button></div>
-</div></div><div class="panel-card"><div class="panel-head"><h2>미리보기</h2></div><div class="canvas-box"><canvas id="cv-image-studio" class="preview-cv" width="1080" height="1350"></canvas></div></div></div>
+</div></div><div class="panel-card"><div class="panel-head"><h2>미리보기</h2></div><div class="canvas-box"><img id="img-real-preview" alt="실사 표지 미리보기" style="display:none;width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #E2E8F0" /><canvas id="cv-image-studio" class="preview-cv" width="1080" height="1350"></canvas></div></div></div>
 <div class="hf-bottom-bar"><button class="btn-sec" data-studio-tab="copy">← 1단계 원고</button><button class="hf-next-pill-btn" data-studio-tab="video">다음: 3단계 9:16 릴스 →</button></div>
 </div>
 <div data-studio-view="video" hidden>
@@ -99,6 +99,6 @@
 </div>
 <div id="st-toast" role="status" aria-live="polite"></div>
 
-<script src="src/boot.js?v=29"></script>
+<script src="src/boot.js?v=30"></script>
 </body>
 </html>

@@ -23,9 +23,17 @@ window.GOSU_STUDIO_VIEWS = (function () {
       gridEl.innerHTML = list.map(function (t) {
         var active = t.id === cur.id ? " active" : "";
         return '<button type="button" class="tpl-card' + active + '" data-pick-img="' + t.id + '">' +
+          (t.thumb ? '<img src="' + t.thumb + '" alt="' + t.title + '" style="width:100%;height:72px;object-fit:cover;border-radius:6px;margin-bottom:4px" />' : '') +
           '<div class="tpl-card-top"><span class="badge-accent">' + t.badge + '</span><span class="badge-sub">' + t.angle + ' · ' + t.ratio + '</span></div>' +
           '<strong>' + t.title + '</strong><small>' + t.origName + '</small></button>';
       }).join("");
+    }
+
+    var realEl = $("img-real-preview"), cvEl = $("cv-image-studio");
+    if (realEl && cvEl) {
+      realEl.style.display = cur.thumb ? "block" : "none";
+      if (cur.thumb) realEl.src = cur.thumb;
+      cvEl.style.display = cur.thumb ? "none" : "block";
     }
 
     var promptBox = $("img-prompt-output");

@@ -1,8 +1,8 @@
 /* 컨텐츠 스튜디오 전사 템플릿 허브 (src/components/contentStudioHub.js · 15KB 이하) */
 window.GOSU_CS_HUB = (function () {
-  var STORAGE_KEY = "gosu-house-cs-catalog-v5";
+  var STORAGE_KEY = "gosu-house-cs-catalog-v6";
   var SIDEBAR_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
-  var SHORT_TAGS = ["사업계획서", "제안서", "IR피치덱", "제품비교", "박사논문", "OKR"];
+  var SHORT_TAGS = ["IR피치덱", "표지맛집", "직각속지", "오픈가로선속지", "별첨표", "사업계획서"];
 
   function loadCatalog() {
     /* 실제 PPTX 장표가 있으면 예시용(가짜 썸네일) PPT 항목 대신 실제 파일을 보여 준다 */

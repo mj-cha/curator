@@ -1,9 +1,10 @@
 /* 스튜디오 스크립트 순서 로더 · 매번 최신본을 받도록 버전 꼬리표를 붙임 (src/boot.js) */
 (function () {
-  var V = "29";
+  var V = "30";
   var files = [
     "data/contentStudioPpt.js", "data/pptRealDecks.js", "data/contentStudioMiri.js", "data/contentStudioRobo.js",
-    "data/robomdImageTemplates.js", "data/robomdVideoTemplates.js", "data/robomdDesignTemplates.js",
+    "data/robomdImageTemplates.js", "data/robomdPrompts30.js", "data/robomdPrompts30B.js", "data/robomdPrompts30C.js",
+    "data/ceaCovers24.js", "data/ceaCovers24B.js", "data/robomdVideoTemplates.js", "data/robomdDesignTemplates.js",
     "data/handyfitLandings.js", "data/handyfitImported.js", "data/handyfitImportedB.js", "data/handyfitImportedC.js",
     "data/handyfitImportedD.js", "data/handyfitImportedE.js", "data/handyfitImportedF.js",
     "data/handyfitSectionsSeed.js", "data/handyfitFormsSeed.js",

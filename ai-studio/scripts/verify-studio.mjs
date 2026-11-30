@@ -52,6 +52,11 @@ for (const rel of [
   "src/data/contentStudioMiri.js",
   "src/data/contentStudioRobo.js",
   "src/data/robomdImageTemplates.js",
+  "src/data/robomdPrompts30.js",
+  "src/data/robomdPrompts30B.js",
+  "src/data/robomdPrompts30C.js",
+  "src/data/ceaCovers24.js",
+  "src/data/ceaCovers24B.js",
   "src/data/robomdVideoTemplates.js",
   "src/data/robomdDesignTemplates.js",
   "src/data/handyfitLandings.js",
@@ -109,11 +114,11 @@ assert.equal(ctx.window.GOSU_HF_IMPORTED.list.length, 21, "핸디핏 실제 생�
 assert.equal(ctx.window.GOSU_HF_IMPORTED.images.length, 44, "핸디핏 실사 44장 임포트 확인");
 assert.ok(ctx.window.GOSU_SIDE_NAV, "좌측 접이식 사이드바 모듈 로드 확인");
 assert.ok(CS.loadCatalog().length >= 120, "컨텐츠 스튜디오 실제 PPT 포함 전체 카탈로그 로드 확인");
-assert.equal(R.imageTemplates.length, 12, "전사 AI 이미지 템플릿 12선 로드 확인");
+assert.equal(R.imageTemplates.length, 66, "전사 AI 이미지 12선 + 로보엠디 30종 + CEA 표지 24종(총 66종) 로드 확인");
 assert.equal(H.landingPresets10.length, 10, "핸디핏 랜딩 10선 로드 확인");
 assert.ok(LB && typeof LB.render === "function", "landingBuilder.js 로드 확인");
 const BAN_RE = /\uC0DD\uC874|\uD544\uC218|\uAFC0\uD15C|\uAC15\uCD94|\uB300\uBC15|\uBB34\uC870\uAC74|\uB9D1\uC740 \uACE0\uB515/;
-for (const df of ["src/data/handyfitImported.js","src/data/handyfitImportedB.js","src/data/handyfitImportedC.js","src/data/handyfitImportedD.js","src/data/handyfitImportedE.js","src/data/handyfitImportedF.js","src/data/handyfitGuideSeed.js"]) {
+for (const df of ["src/data/handyfitImported.js","src/data/handyfitImportedB.js","src/data/handyfitImportedC.js","src/data/handyfitImportedD.js","src/data/handyfitImportedE.js","src/data/handyfitImportedF.js","src/data/handyfitGuideSeed.js","src/data/robomdPrompts30.js","src/data/robomdPrompts30B.js","src/data/robomdPrompts30C.js","src/data/ceaCovers24.js","src/data/ceaCovers24B.js"]) {
   assert.equal(BAN_RE.test(fs.readFileSync(path.join(rootDir, df), "utf8")), false, `금지어 0건 확인: ${df}`);
 }
 
