@@ -64,6 +64,7 @@
     else if (state.studioTab === "image") V.renderImageStudio(state, R, E, C);
     else if (state.studioTab === "video") V.renderVideoStudio(state, R, C);
     else if (state.studioTab === "design") V.renderDesignStudio(state, R, C);
+    else if (state.studioTab === "shopmy" && window.GOSU_SHOPMY_CAROUSEL) window.GOSU_SHOPMY_CAROUSEL.render(state, copyText, toast);
   }
 
   function renderActivePanel() {
@@ -187,6 +188,6 @@
     onBtn("btn-copy-bp-report", function () { copyText($("report-bp-summary").value, "시장검증 요약문"); });
   }
 
-  function boot() { bindEvents(); setMenu("landing"); }
+  function boot() { window.GOSU_APP = { state: state, setMenu: setMenu }; bindEvents(); setMenu("landing"); }
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", boot); else boot();
 })();

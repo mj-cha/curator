@@ -23,7 +23,7 @@ window.GOSU_SIDE_NAV = (function () {
       { id: "form", l: "폼 관리", ic: "clipboard", m: "landing", a: ' data-landing-step="3"' },
       { id: "utm", l: "UTM 관리", ic: "link", m: "utm" },
       { id: "content", l: "콘텐츠 기획", ic: "sparkles", m: "guide", a: ' data-guide-mode="content"' },
-      { id: "image", l: "이미지 관리", ic: "images", m: "folders" },
+      { id: "image", l: "이미지 관리", ic: "images", m: "images" },
       { id: "stats", l: "통계", ic: "chart", m: "home" }
     ] },
     { g: "제작 도구", items: [

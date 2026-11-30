@@ -2,7 +2,7 @@
 window.GOSU_LANDING_INSPECTOR = (function () {
   function buildCatalogSvg(mode) {
     var S = window.GOSU_HF_SEED || {};
-    if (mode && (mode.indexOf("data:image/") === 0 || mode.indexOf("thumbs/") === 0 || mode.indexOf("http") === 0)) return mode;
+    if (mode && (mode.indexOf("data:image/") === 0 || mode.indexOf("thumbs/") === 0 || mode.indexOf("assets/") === 0 || mode.indexOf("http") === 0)) return mode;
     var REAL = {
       main: "thumbs/handyfit/hf-hero-skip3.png",
       skip: "thumbs/handyfit/hf-sec-nobuy3.png",

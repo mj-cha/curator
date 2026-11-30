@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="src/styles/studio.css?v=27" />
 <link rel="stylesheet" href="src/styles/erpModules.css?v=27" />
 <link rel="stylesheet" href="src/styles/sideNav.css" />
+<link rel="stylesheet" href="src/styles/imageLibrary.css" />
 </head>
 <body>
 <div class="app-shell">
@@ -25,7 +26,8 @@
 <button class="hf-step-item active" data-studio-tab="copy"><span class="hf-step-dot done">1</span><span>1단계: 원고·대본</span></button><span class="hf-step-line"></span>
 <button class="hf-step-item" data-studio-tab="image"><span class="hf-step-dot">2</span><span>2단계: 정물 사진</span></button><span class="hf-step-line"></span>
 <button class="hf-step-item" data-studio-tab="video"><span class="hf-step-dot">3</span><span>3단계: 9:16 릴스</span></button><span class="hf-step-line"></span>
-<button class="hf-step-item" data-studio-tab="design"><span class="hf-step-dot">+</span><span>배너(9종)</span></button>
+<button class="hf-step-item" data-studio-tab="design"><span class="hf-step-dot">+</span><span>배너(9종)</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-studio-tab="shopmy"><span class="hf-step-dot">★</span><span>ShopMy 카드뉴스(5장)</span></button>
 </div></div></div>
 <div data-studio-view="copy">
 <div class="panel-card"><div class="panel-head"><h2>1단계 · 원고·대본 작성 (금지어 자동 정화)</h2></div>
@@ -71,6 +73,7 @@
 <div class="panel-card"><div class="panel-head"><h2>미리보기</h2></div><div class="canvas-box"><canvas id="cv-design-studio" class="preview-cv" width="1080" height="1350"></canvas></div></div></div>
 <div class="hf-bottom-bar"><button class="btn-sec" data-studio-tab="video">← 9:16 릴스</button><button class="hf-next-pill-btn" data-menu-btn="landing">완료: ① 캠페인 →</button></div>
 </div>
+<div data-studio-view="shopmy" hidden><div id="shopmy-carousel-mount"></div></div>
 </section>
 <section data-menu-panel="cshub" hidden>
 <div class="panel-card"><div class="hf-top-header"><h2>③ PPT 발표자료 & 디자인 허브 (102종)</h2>
@@ -94,11 +97,12 @@
 <section data-menu-panel="report" hidden>
 <div class="studio-workspace"><div class="panel-card"><div class="panel-head"><h2>랜딩 도달률 & 이탈 경고</h2></div><div id="report-funnel-bars"></div></div><div class="panel-card"><div class="panel-head"><h2>사업계획서 요약문</h2><button class="btn-pri" id="btn-copy-bp-report">📋 복사</button></div><textarea id="report-bp-summary" class="code-box" rows="16" readonly></textarea></div></div>
 </section>
+<section data-menu-panel="images" hidden><div id="img-lib-mount"></div></section>
 <section data-menu-panel="folders" hidden><div id="erp-folder-tree-mount"></div></section>
 </main>
 </div>
 <div id="st-toast" role="status" aria-live="polite"></div>
 
-<script src="src/boot.js?v=30"></script>
+<script src="src/boot.js?v=31"></script>
 </body>
 </html>
