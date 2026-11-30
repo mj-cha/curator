@@ -1,18 +1,20 @@
 /* 컨텐츠 스튜디오 전사 템플릿 허브 (src/components/contentStudioHub.js · 15KB 이하) */
 window.GOSU_CS_HUB = (function () {
-  var STORAGE_KEY = "gosu-house-cs-catalog-v4";
+  var STORAGE_KEY = "gosu-house-cs-catalog-v5";
   var SIDEBAR_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
   var SHORT_TAGS = ["사업계획서", "제안서", "IR피치덱", "제품비교", "박사논문", "OKR"];
 
   function loadCatalog() {
-    var raw = [].concat(window.GOSU_CS_PPT || [], window.GOSU_CS_MIRI || [], window.GOSU_CS_ROBO || []);
+    /* 실제 PPTX 장표가 있으면 예시용(가짜 썸네일) PPT 항목 대신 실제 파일을 보여 준다 */
+    var real = window.GOSU_CS_PPT_REAL || [];
+    var raw = [].concat(real, real.length ? [] : (window.GOSU_CS_PPT || []), window.GOSU_CS_MIRI || [], window.GOSU_CS_ROBO || []);
     var seen = {}, seed = [];
     for (var i = 0; i < raw.length; i++) {
       if (raw[i] && !seen[raw[i].id]) { seen[raw[i].id] = 1; seed.push(raw[i]); }
     }
     try {
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (Array.isArray(saved) && saved.length >= 50) return saved;
+      if (Array.isArray(saved) && saved.length >= seed.length) return saved;
     } catch (e) { /* 무시 */ }
     return seed;
   }
@@ -165,6 +167,12 @@ window.GOSU_CS_HUB = (function () {
     if (csBrief) {
       var bItem = state.csItems.find(function (x) { return x.id === csBrief.getAttribute("data-cs-copy-brief"); });
       if (bItem) copyText("[제작 브리프] " + ((document.getElementById("cs-brief-topic") || {}).value || "고수템 2R 발표안") + " | " + bItem.title + " (" + bItem.id + ")", "브리프");
+      return true;
+    }
+    var csPath = t.closest("[data-cs-copy-path]");
+    if (csPath) {
+      var pObj = state.csItems.find(function (x) { return x.id === csPath.getAttribute("data-cs-copy-path"); });
+      if (pObj) copyText("G:\\내 드라이브\\@ GOSUTEM\\06. 마케팅_채널_콘텐츠\\03_PPT_발표장표_산출물\\" + (pObj.note || pObj.title).replace(/^원본:\s*/, ""), "원본 파일 경로");
       return true;
     }
     var csDel = t.closest("[data-cs-del]");

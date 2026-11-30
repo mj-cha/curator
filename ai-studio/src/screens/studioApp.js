@@ -80,8 +80,7 @@
   function setMenu(m, subTab) {
     if (m === "copy") { m = "studio"; subTab = "copy"; }
     state.menu = m; if (subTab) state.studioTab = subTab;
-    var navBtns = document.querySelectorAll(".sidebar [data-menu-btn]");
-    for (var i = 0; i < navBtns.length; i++) navBtns[i].classList.toggle("active", navBtns[i].getAttribute("data-menu-btn") === m);
+    if (window.GOSU_SIDE_NAV) window.GOSU_SIDE_NAV.sync(m);
     var panels = document.querySelectorAll("[data-menu-panel]");
     for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-menu-panel") !== m;
     renderActivePanel();
@@ -100,7 +99,10 @@
       var menuBtn = t.closest("[data-menu-btn]");
       if (menuBtn) {
         if (menuBtn.getAttribute("data-guide-mode")) state.gcMode = menuBtn.getAttribute("data-guide-mode");
-        setMenu(menuBtn.getAttribute("data-menu-btn"), menuBtn.getAttribute("data-sub-tab")); return;
+        setMenu(menuBtn.getAttribute("data-menu-btn"), menuBtn.getAttribute("data-sub-tab"));
+        var lStep = menuBtn.getAttribute("data-landing-step");
+        if (lStep && state.hfEd) { state.hfEd.step = Number(lStep); renderActivePanel(); }
+        return;
       }
       var stTab = t.closest("[data-studio-tab]");
       if (stTab) { setMenu("studio", stTab.getAttribute("data-studio-tab")); return; }
@@ -130,7 +132,7 @@
       var copyUtm = t.closest("[data-copy-utm]");
       if (copyUtm) { copyText(copyUtm.getAttribute("data-copy-utm"), "단축 주소"); return; }
       var qrUtm = t.closest("[data-qr-utm]");
-      if (qrUtm) { state.selectedQrUtmId = qrUtm.getAttribute("data-qr-utm"); V.renderUtmPanel(state, H, E); return; }
+      if (qrUtm) { state.selectedQrUtmId = qrUtm.getAttribute("data-qr-utm"); V.renderUtmPanel(state, H, E); toast("QR 코드 선택 갱신 완료"); return; }
     });
 
     document.addEventListener("change", function (e) {
@@ -185,5 +187,6 @@
     onBtn("btn-copy-bp-report", function () { copyText($("report-bp-summary").value, "시장검증 요약문"); });
   }
 
-  window.addEventListener("DOMContentLoaded", function () { bindEvents(); setMenu("landing"); });
+  function boot() { bindEvents(); setMenu("landing"); }
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", boot); else boot();
 })();

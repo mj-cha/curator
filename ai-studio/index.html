@@ -4,46 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>고수하우스 AI 업무 스튜디오 v3.0</title>
-<link rel="stylesheet" href="src/styles/studio.css" />
-<link rel="stylesheet" href="src/styles/erpModules.css" />
+<link rel="stylesheet" href="src/styles/studio.css?v=27" />
+<link rel="stylesheet" href="src/styles/erpModules.css?v=27" />
+<link rel="stylesheet" href="src/styles/sideNav.css" />
 </head>
 <body>
 <div class="app-shell">
-<aside class="sidebar">
-<div class="brand-box">
-<div class="brand-top"><span class="brand-logo">고수하우스 스튜디오</span><span class="brand-tag">v3.0</span></div>
-<p class="brand-sub">매니패스트 기반 단계별 업무 도구</p>
-</div>
-<div>
-<div class="nav-group-label">오늘 할 업무 (4대 업무)</div>
-<nav class="nav-list">
-<button class="nav-btn active" data-menu-btn="landing"><span>① 랜딩·설문 캠페인</span><span class="nav-pill">1→4단계</span></button>
-<button class="nav-btn" data-menu-btn="studio" data-sub-tab="copy"><span>② 블로그·릴스·사진 제작</span><span class="nav-pill">1→3단계</span></button>
-<button class="nav-btn" data-menu-btn="cshub"><span>③ PPT 발표자료 받기</span><span class="nav-pill">1→3단계</span></button>
-<button class="nav-btn" data-menu-btn="home"><span>④ 고객 응답·성과 보기</span><span class="nav-pill">통합관제</span></button>
-</nav>
-</div>
-<div>
-<div class="nav-group-label">세부 도구</div>
-<nav class="nav-list">
-<button class="nav-btn" data-studio-tab="image"><span>· 정물 사진 만들기</span><span class="nav-pill">사진</span></button>
-<button class="nav-btn" data-studio-tab="video"><span>· 9:16 릴스 만들기</span><span class="nav-pill">영상</span></button>
-<button class="nav-btn" data-studio-tab="design"><span>· 카드뉴스 배너</span><span class="nav-pill">배너</span></button>
-<button class="nav-btn" data-menu-btn="utm"><span>· 배포 주소(UTM)·QR</span><span class="nav-pill">링크</span></button>
-<button class="nav-btn" data-menu-btn="folders"><span>· G드라이브 폴더함</span><span class="nav-pill">폴더</span></button>
-<button class="nav-btn" data-menu-btn="guide"><span>· 가이드·촬영표</span><span class="nav-pill">도움말</span></button>
-</nav>
-</div>
-<div class="credit-widget">
-<h4>3단계 사용법</h4>
-<div class="credit-row"><span>1단계</span><b>왼쪽 업무 클릭</b></div>
-<div class="credit-row"><span>2단계</span><b>상단 [1→2→3] 진행</b></div>
-<div class="credit-row"><span>3단계</span><b>하단 [다음 →] 클릭</b></div>
-</div>
-</aside>
+<aside class="sn-side" id="side-nav-mount"></aside>
 <main class="main-stage">
 <section class="erp-biz-bar">
-<div><div class="erp-biz-title"><span id="erp-active-flow-title">① 랜딩·설문 캠페인 (1→4단계 위저드)</span></div><small id="erp-biz-desc">1단계부터 4단계까지 순서대로 누르면 끝납니다.</small></div>
+<div><div class="erp-biz-title"><span id="erp-active-flow-title">① 랜딩·설문 캠페인 (1→4단계)</span></div><small id="erp-biz-desc">1~4단계 순서대로 누르면 끝납니다.</small></div>
 <div class="erp-biz-chips">
 <button class="biz-chip active" data-biz-unit="all">전체</button><button class="biz-chip" data-biz-unit="gosutem">고수템</button><button class="biz-chip" data-biz-unit="cea">CEA 교육</button><button class="biz-chip" data-biz-unit="blog">블로그·쿠팡</button><button class="biz-chip" data-biz-unit="mkt">마케팅·SNS</button><button class="biz-chip" data-biz-unit="lab">대학원·연구</button>
 </div>
@@ -103,7 +73,7 @@
 </div>
 </section>
 <section data-menu-panel="cshub" hidden>
-<div class="panel-card"><div class="hf-top-header"><h2>③ PPT 발표자료 & 디자인 허브 (PPT 8종 · 미리캔버스 47종 · 로보엠디 47종)</h2>
+<div class="panel-card"><div class="hf-top-header"><h2>③ PPT 발표자료 & 디자인 허브 (102종)</h2>
 <div class="chip-row"><input type="text" id="cs-search-in" placeholder="검색…" /><select id="cs-new-src"><option value="baze">Baze PPT</option><option value="local_pptx">로컬 PPTX</option><option value="miricanvas">미리캔버스♥</option><option value="robomd">로보엠디</option></select><input type="text" id="cs-new-title" placeholder="이름" /><button class="btn-pri" id="btn-cs-add">+ 등록</button></div>
 </div><div id="cs-hub-mount"></div></div>
 </section>
@@ -128,6 +98,7 @@
 </main>
 </div>
 <div id="st-toast" role="status" aria-live="polite"></div>
-<script defer src="src/data/contentStudioPpt.js"></script><script defer src="src/data/contentStudioMiri.js"></script><script defer src="src/data/contentStudioRobo.js"></script><script defer src="src/data/robomdImageTemplates.js"></script><script defer src="src/data/robomdVideoTemplates.js"></script><script defer src="src/data/robomdDesignTemplates.js"></script><script defer src="src/data/handyfitLandings.js"></script><script defer src="src/data/handyfitSectionsSeed.js"></script><script defer src="src/data/handyfitFormsSeed.js"></script><script defer src="src/data/handyfitGuideSeed.js"></script><script defer src="src/data/handyfitBrandScripts.js"></script><script defer src="src/data/handyfitMetricsCopy.js"></script><script defer src="src/data/erpFolderTreeSeed.js"></script><script defer src="src/data/erpFolderTreeExtra.js"></script><script defer src="src/lib/studioEngine.js"></script><script defer src="src/lib/pptxAndApiEngine.js"></script><script defer src="src/lib/erpDbBridge.js"></script><script defer src="src/components/canvasRenderer.js"></script><script defer src="src/components/csSlideDrawer.js"></script><script defer src="src/components/contentStudioHub.js"></script><script defer src="src/components/formBuilder.js"></script><script defer src="src/components/landingInspector.js"></script><script defer src="src/components/landingShapes.js"></script><script defer src="src/components/landingBuilder.js"></script><script defer src="src/components/guideAndContent.js"></script><script defer src="src/components/erpFolderTree.js"></script><script defer src="src/screens/studioViews.js"></script><script defer src="src/screens/studioApp.js"></script>
+
+<script src="src/boot.js?v=29"></script>
 </body>
 </html>

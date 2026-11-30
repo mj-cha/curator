@@ -75,10 +75,10 @@ window.GOSU_FOLDER_TREE = (function () {
         '<span class="badge-accent">' + p.tag + '</span>' +
         '<code style="font-size:10.5px;color:#9ef01a">' + p.file + '</code>' +
       '</div>' +
-      '<div style="background:#1b221d;border:1px dashed #39463b;border-radius:6px;padding:10px;text-align:center">' +
-        '<div style="font-size:11px;color:#a8b5aa;margin-bottom:4px">📦 인물 0% 스튜디오 정물 Flat-lay · Noto Sans KR</div>' +
-        '<strong style="font-size:12.5px;color:#f3f6f4;display:block">' + p.landingTitle + '</strong>' +
-        '<small style="font-size:11px;color:#86efac;display:block;margin-top:3px">' + p.desc + '</small>' +
+      '<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;padding:8px;text-align:center">' +
+        '<img src="thumbs/handyfit/' + p.file + '" onerror="this.onerror=null;this.src=\'thumbs/handyfit/hf-hero-skip3.png\'" alt="' + p.landingTitle + '" style="width:100%;height:130px;object-fit:cover;border-radius:6px;margin-bottom:6px;background:#E2E8F0" />' +
+        '<strong style="font-size:12px;color:#0F172A;display:block">' + p.landingTitle + '</strong>' +
+        '<small style="font-size:11px;color:#475569;display:block;margin-top:3px">' + p.desc + '</small>' +
       '</div>' +
       '<div style="font-size:11px;color:#cbd5e1;word-break:break-all"><b>표준 파일명:</b> <code>' + p.stdName + '</code></div>' +
       '<div style="display:flex;gap:6px;margin-top:2px">' +

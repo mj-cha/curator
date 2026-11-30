@@ -1,0 +1,10 @@
+{
+  "name": "gosutem-ai-solution-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/verify-studio.mjs",
+    "test": "node scripts/verify-studio.mjs",
+    "audit:cto": "node C:/Users/aweth/.agents/scripts/cto-audit.mjs --dir ."
+  }
+}

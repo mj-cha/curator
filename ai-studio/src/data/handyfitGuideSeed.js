@@ -56,13 +56,25 @@ window.GOSU_GUIDE_SEED = {
   ],
 
   imagePickerCatalog: [
-    { id: "PIC-MAIN", group: "gosutem", title: "[고수템 표준] 수영 첫 달 실물 장비 6종 플랫레이 (판정 라벨)", badge: "실사 정물 · 인물 0%", mode: "main", tplId: "IMG-01" },
-    { id: "PIC-SKIP3", group: "gosutem", title: "[1단 사지 마] 오리발·진한 미러·대용량 3종 제외 (-2.5만 스탬프)", badge: "사지 마 3종 · 링크 0개", mode: "skip", tplId: "IMG-02" },
-    { id: "PIC-BAG-OHYE", group: "gosutem", title: "[유튜버 실사 01] 물먹는오예 초보 강습 가방 플랫레이", badge: "유튜버 5인 실사", mode: "bag_ohye", tplId: "IMG-03" },
-    { id: "PIC-BAG-CHOROK", group: "gosutem", title: "[유튜버 실사 02] 초록 새벽반 50분 컷 메쉬백 플랫레이", badge: "유튜버 5인 실사", mode: "bag_chorok", tplId: "IMG-04" },
-    { id: "PIC-BUDGET54", group: "gosutem", title: "[특허 A 예산 최적화] 18만 풀세트 vs 5.4만 고수 조합 영수증 대조", badge: "건당 3.1만 절감", mode: "budget", tplId: "IMG-05" },
-    { id: "PIC-CEA-ESG12", group: "cea", title: "[CEA 교육] 현대차·EcoVadis 필수 ESG 4대 영역 12과정 보드", badge: "B2B 12과정 · 수료증", mode: "cea", tplId: "IMG-10" },
-    { id: "PIC-PROTEIN-862", group: "blog", title: "[황금배합 단백질] 1잔 862원 실물 영양성분표 & 쉐이커 정물", badge: "월 7.9만(75%) 절약", mode: "protein", tplId: "IMG-08" },
-    { id: "PIC-RTX-5000", group: "blog", title: "[테크 최저가] RTX 5060Ti 16GB vs 5070 다채널 총비용 보드", badge: "실물 스튜디오 누끼", mode: "rtx", tplId: "IMG-11" }
+    { id: "YT-01", group: "gosutem", title: "[유튜버 01] 물먹는오예 왕초보 첫 강습 가방 8종", badge: "누끼 플랫레이 8종", mode: "thumbs/youtubers/yt01_ohye_beginner_flatlay.png", tplId: "IMG-03" },
+    { id: "YT-02", group: "gosutem", title: "[유튜버 02] 물먹는오예 퇴근 미니멀 가방 8종", badge: "누끼 플랫레이 8종", mode: "thumbs/youtubers/yt02_ohye_swim_flatlay.png", tplId: "IMG-04" },
+    { id: "YT-03", group: "gosutem", title: "[유튜버 03] 이프랑 직장인 목욕바구니·꿀통 8종", badge: "누끼 플랫레이 8종", mode: "thumbs/youtubers/yt03_ifrang_swim_flatlay.png", tplId: "IMG-03" },
+    { id: "YT-04", group: "gosutem", title: "[유튜버 04] 오퐁 주 4회 효율파 마른 수모 8종", badge: "누끼 플랫레이 8종", mode: "thumbs/youtubers/yt04_opong_swim_flatlay.png", tplId: "IMG-03" },
+    { id: "YT-05", group: "gosutem", title: "[유튜버 05] 워터스 2년 차 메쉬 백팩 8종", badge: "누끼 플랫레이 8종", mode: "thumbs/youtubers/yt05_water_swim_flatlay.png", tplId: "IMG-03" },
+    { id: "YT-06", group: "gosutem", title: "[유튜버 06] 워터존×오예 수경 4종 & 1분 수영존", badge: "누끼 플랫레이 8종", mode: "thumbs/youtubers/yt06_water_zone_flatlay.png", tplId: "IMG-03" },
+    { id: "HF-01", group: "gosutem", title: "[핸디핏 01] 첫 달 사지 마 3가지 대표 히어로", badge: "실물 플랫레이 · 인물 0%", mode: "thumbs/handyfit/hf-hero-skip3.png", tplId: "IMG-01" },
+    { id: "HF-02", group: "gosutem", title: "[핸디핏 02] 재검색 피로 종결 (AB-01)", badge: "실물 플랫레이", mode: "thumbs/handyfit/hf-hero-ab01.png", tplId: "IMG-02" },
+    { id: "HF-03", group: "gosutem", title: "[핸디핏 03] 18만 풀세트 → 5.4만 예산 맞춤", badge: "특허 A 예산 최적화", mode: "thumbs/handyfit/hf-hero-budget5.png", tplId: "IMG-05" },
+    { id: "HF-04", group: "gosutem", title: "[핸디핏 04] 짝눈·안경 초보 도수 수경 정착", badge: "실사 정물 (WebP)", mode: "thumbs/handyfit/hf-hero-04-glasses.webp", tplId: "IMG-03" },
+    { id: "HF-05", group: "gosutem", title: "[핸디핏 05] 새벽반 50분 컷 메쉬백", badge: "실사 정물 (WebP)", mode: "thumbs/handyfit/hf-hero-05-dawn.webp", tplId: "IMG-04" },
+    { id: "HF-06", group: "gosutem", title: "[핸디핏 06] 노출 부담 0 탄탄이 5부", badge: "실사 정물 (WebP)", mode: "thumbs/handyfit/hf-hero-06-fit.webp", tplId: "IMG-01" },
+    { id: "HF-07", group: "gosutem", title: "[핸디핏 07] 락스 냄새 1분 샤워 파우치", badge: "실사 정물 (WebP)", mode: "thumbs/handyfit/hf-hero-07-chlorine.webp", tplId: "IMG-02" },
+    { id: "HF-08", group: "blog", title: "[핸디핏 08] 1잔 862원 단백질 황금배합", badge: "실사 정물 (WebP)", mode: "thumbs/handyfit/hf-hero-08-protein.webp", tplId: "IMG-08" },
+    { id: "HF-09", group: "cea", title: "[핸디핏 09] 삶의 4대 영역 다음 오픈 투표", badge: "실사 정물 (WebP)", mode: "thumbs/handyfit/hf-hero-09-4domains.webp", tplId: "IMG-10" },
+    { id: "HF-10", group: "gosutem", title: "[핸디핏 10] 쇼핑 탭 10개 5분 종결 보드", badge: "실물 플랫레이", mode: "thumbs/handyfit/hf-hero-expert10.png", tplId: "IMG-11" },
+    { id: "HF-SEC1", group: "gosutem", title: "[핸디핏 섹션] 1단 사지 마 3종 (-2.5만)", badge: "실물 플랫레이", mode: "thumbs/handyfit/hf-sec-nobuy3.png", tplId: "IMG-02" },
+    { id: "HF-SEC2", group: "gosutem", title: "[핸디핏 섹션] 수경 4종 비교 정물", badge: "실물 플랫레이", mode: "thumbs/handyfit/hf-sec-goggles4.png", tplId: "IMG-03" },
+    { id: "HF-SEC3", group: "gosutem", title: "[핸디핏 섹션] 54,550원 알뜰 조합 보드", badge: "실물 플랫레이", mode: "thumbs/handyfit/hf-sec-budget54k.png", tplId: "IMG-05" },
+    { id: "HF-SEC4", group: "gosutem", title: "[핸디핏 섹션] 3개월 차 핀데이 확장컷", badge: "실물 플랫레이", mode: "thumbs/handyfit/hf-sec-pin10m.png", tplId: "IMG-01" }
   ]
 };

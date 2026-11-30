@@ -1,128 +1,77 @@
-/* 핸디핏 랜딩 빌더 섹션 모양별(숫자강조띠·카드3열·번호스텝·사진슬라이드·체크리스트) 캔버스 렌더러 (src/components/landingShapes.js · 15KB 이하) */
+/* 핸디핏 랜딩 빌더 25종 배치 모양별 캔버스 렌더러 & 가변 액션바·CTA 툴바 (src/components/landingShapes.js · 15KB 이하) */
 window.GOSU_LANDING_SHAPES = (function () {
+  function ab(act, lbl, ex) { return '<button type="button" data-hf-act="' + act + '"' + (ex || "") + '>' + lbl + '</button>'; }
+  function cTxt(s, c, ci) { return '<strong contenteditable="true" data-hf-card-t="' + ci + '" data-sec-id="' + s.id + '">' + c.t + '</strong><p contenteditable="true" data-hf-card-d="' + ci + '" data-sec-id="' + s.id + '">' + c.d + '</p>'; }
+
   function renderSectionShapeBody(s, idx, hSize, rCss, hasImg, isAct, ed) {
     var INSP = window.GOSU_LANDING_INSPECTOR, cards = Array.isArray(s.cards) ? s.cards : [];
-    var isCenter = s.layout === "숫자 강조 띠" || s.layout === "한 문장 강조" || s.layout === "신청 버튼 띠";
+    var isCenter = /숫자 강조 띠|한 문장 강조|신청 버튼 띠|밴드|버튼/.test(s.layout), topBar = "";
+    if (isAct) {
+      if (s.kind === "hero") topBar = '<div class="hf-sec-action-bar">' + ab("add-badge", "+ 머리글") + ab("add-cta", "+ 추가 버튼") + ab("open-img-modal", "🖼 사진 설정") + ab("inspect-sec", "설정") + '</div>';
+      else if (s.kind === "footer") topBar = '<div class="hf-sec-action-bar">' + ab("edit-footer-field", "상호: " + (s.footerBizName || "고수하우스")) + ab("edit-footer-field", "대표자: " + (s.footerCeo || "차명진")) + ab("edit-footer-field", "사업자번호") + ab("edit-footer-field", "이메일") + ab("inspect-sec", "설정") + '</div>';
+      else {
+        var ix = ' data-idx="' + idx + '"';
+        topBar = '<div class="hf-sec-action-bar">' + ab("move-sec", "↑", ix + ' data-dir="-1"') + ab("move-sec", "↓", ix + ' data-dir="1"') + ab("add-badge", "+ 머리글") + ab("toggle-desc", "+ 작은 글") + ab("add-cta", "+ 폼 버튼") + ab("add-card-col", "+ 칸") + ab("clone-sec", "복제", ix) + ab("toggle-sec-vis", "숨기기", ' data-val="' + s.id + '"') + ab("ask-del-sec", "삭제", ' class="danger"' + ix) + '</div>';
+      }
+    }
 
-    var topBar = isAct ? (
-      '<div class="hf-sec-action-bar" onclick="event.stopPropagation()">' +
-      '<button type="button" data-hf-act="move-sec" data-idx="' + idx + '" data-dir="-1">↑</button>' +
-      '<button type="button" data-hf-act="move-sec" data-idx="' + idx + '" data-dir="1">↓</button>' +
-      '<button type="button" data-hf-act="add-badge">+ 머리글</button>' +
-      '<button type="button" data-hf-act="toggle-desc">+ 작은 글</button>' +
-      '<button type="button" data-hf-act="add-cta">+ 폼 버튼</button>' +
-      '<button type="button" data-hf-act="add-card-col">+ 칸</button>' +
-      '<button type="button" data-hf-act="clone-sec" data-idx="' + idx + '">복제</button>' +
-      '<button type="button" data-hf-act="toggle-sec-vis" data-val="' + s.id + '">숨기기</button>' +
-      '<button type="button" class="danger" data-hf-act="del-sec" data-idx="' + idx + '">삭제</button></div>'
+    var styleBar = isAct && ed.showFloatingBar && ed.floatMode !== "cta" ? (
+      '<div class="hf-float-bar">' + ab("toggle-bold", "<b>B</b>", ' class="hf-fb-btn ' + (s.headBold ? "active" : "") + '"') + '<span class="hf-fb-sep"></span>' +
+      ["#0C3C78", "#0284C7", "#F59E0B", "#141413", "#FFFFFF"].map(function (c) { return ab("head-color", "가", ' class="hf-color-dot" style="background:' + (c === "#FFFFFF" ? "#475569" : c) + ';color:#FFF" data-val="' + c + '"'); }).join("") + '<span class="hf-fb-sep"></span>' +
+      ["작게", "보통", "크게", "아주 크게"].map(function (sz) { return ab("head-size", sz, ' class="hf-sz-btn ' + (s.headSize === sz ? "active" : "") + '" data-val="' + sz + '"'); }).join("") +
+      ab("toggle-desc", s.showDesc ? "설명 삭제" : "설명 복원", ' class="hf-sz-btn"') + ab("hide-float", "편집 끝 ✓", ' class="hf-sz-btn active"') + '</div>'
     ) : "";
 
-    var styleBar = isAct && ed.showFloatingBar ? (
-      '<div class="hf-float-bar" onclick="event.stopPropagation()">' +
-      '<button type="button" class="hf-fb-btn ' + (s.headBold ? "active" : "") + '" data-hf-act="toggle-bold"><b>B</b></button><span class="hf-fb-sep"></span>' +
-      ["#0C3C78", "#0284C7", "#F59E0B", "#141413", "#FFFFFF"].map(function (c) {
-        return '<button type="button" class="hf-color-dot" style="background:' + (c === "#FFFFFF" ? "#475569" : c) + ';color:#FFF" data-hf-act="head-color" data-val="' + c + '">가</button>';
-      }).join("") + '<span class="hf-fb-sep"></span>' +
-      ["작게", "보통", "크게", "아주 크게"].map(function (sz) {
-        return '<button type="button" class="hf-sz-btn ' + (s.headSize === sz ? "active" : "") + '" data-hf-act="head-size" data-val="' + sz + '">' + sz + '</button>';
-      }).join("") +
-      '<button type="button" class="hf-sz-btn" data-hf-act="toggle-img-picker">🖼 정물함</button>' +
-      '<button type="button" class="hf-sz-btn active" data-hf-act="hide-float">✓</button></div>'
+    var ctaBar = isAct && ed.floatMode === "cta" ? (
+      '<div class="hf-float-bar" style="margin-top:8px">' + ab("cta-bold", "<b>B</b>", ' class="hf-fb-btn ' + (s.ctaBold !== false ? "active" : "") + '"') + ab("open-cta-link", "연결: 폼 ⌄", ' class="hf-sz-btn active"') + ab("cta-bg", "메인 색", ' class="hf-sz-btn" data-val="#0284C7"') + ab("cta-bg", "진한 색", ' class="hf-sz-btn" data-val="#0F172A"') + ab("cta-fg", "흰 글자", ' class="hf-sz-btn" data-val="#FFFFFF"') + ab("del-cta", "폼 버튼 삭제", ' class="hf-sz-btn" style="color:#E11D48"') + ab("hide-float", "편집 끝 ✓", ' class="hf-sz-btn active"') + '</div>'
     ) : "";
+
+    var showCta = s.cta || s.usageMode === "전환 (버튼)" || s.layout === "버튼";
+    var ctaBtnHtml = showCta ? ('<div style="margin-top:12px"><span class="hf-sec-cta" contenteditable="true" data-hf-edit="cta" data-sec-id="' + s.id + '" data-hf-act="focus-cta" style="background:' + (s.ctaBg || "#0284C7") + ';color:' + (s.ctaFg || "#FFFFFF") + ';font-weight:' + (s.ctaBold !== false ? "800" : "500") + ';border-radius:999px;white-space:nowrap">' + (s.cta || "무료 부품표 받기") + '</span>' + ctaBar + '</div>') : "";
 
     var headBlock = '<div class="hf-sec-text" style="text-align:' + (isCenter ? "center" : "left") + '">' +
       (s.badge ? '<div class="hf-sec-badge" contenteditable="true" data-hf-edit="badge" data-sec-id="' + s.id + '">' + s.badge + '</div>' : '') +
       '<h2 class="hf-sec-h2" contenteditable="true" data-hf-edit="headline" data-sec-id="' + s.id + '" style="font-size:' + hSize + ';color:' + s.headColor + ';font-weight:' + (s.headBold ? "900" : "500") + '">' + s.headline + '</h2>' + styleBar +
-      (s.showDesc && s.desc ? '<p class="hf-sec-desc" contenteditable="true" data-hf-edit="desc" data-sec-id="' + s.id + '">' + s.desc + '</p>' : '') +
-      (s.cta ? '<div style="margin-top:12px"><span class="hf-sec-cta" contenteditable="true" data-hf-edit="cta" data-sec-id="' + s.id + '" style="background:#0284C7;color:#FFF;border-radius:999px">' + s.cta + '</span></div>' : '') + '</div>';
+      (s.showDesc && s.desc ? '<p class="hf-sec-desc" contenteditable="true" data-hf-edit="desc" data-sec-id="' + s.id + '">' + s.desc + '</p>' : '') + ctaBtnHtml + '</div>';
 
     var cardsHtml = "";
     if (s.layout === "숫자 강조 띠" && cards.length) {
-      cardsHtml = '<div class="hf-shape-numband">' + cards.map(function (c, ci) {
-        return '<div class="hf-nb-col"><strong contenteditable="true" data-hf-card-t="' + ci + '" data-sec-id="' + s.id + '">' + c.t + '</strong><p contenteditable="true" data-hf-card-d="' + ci + '" data-sec-id="' + s.id + '">' + c.d + '</p></div>';
-      }).join("") + '</div>';
-    } else if (s.layout === "번호 스텝" && cards.length) {
-      cardsHtml = '<div class="hf-shape-steps">' + cards.map(function (c, ci) {
-        return '<div class="hf-step-col"><div class="hf-step-num">0' + (ci + 1) + '</div><strong contenteditable="true" data-hf-card-t="' + ci + '" data-sec-id="' + s.id + '">' + c.t + '</strong><p contenteditable="true" data-hf-card-d="' + ci + '" data-sec-id="' + s.id + '">' + c.d + '</p></div>';
+      cardsHtml = '<div class="hf-shape-numband">' + cards.map(function (c, ci) { return '<div class="hf-nb-col">' + cTxt(s, c, ci) + '</div>'; }).join("") + '</div>';
+    } else if ((s.layout === "번호 스텝" || s.layout === "단계") && cards.length) {
+      cardsHtml = '<div class="hf-shape-steps" style="' + (s.stepStyle === "세로선" ? "grid-template-columns:1fr;text-align:left" : "") + '">' + cards.map(function (c, ci) {
+        return '<div class="hf-step-col"><div class="hf-step-num">0' + (ci + 1) + '</div>' + cTxt(s, c, ci) +
+          (s.stepPhoto === "추가" ? '<div class="hf-sec-img-wrap" style="aspect-ratio:16/9;margin-top:6px" data-hf-act="open-img-modal"><img src="' + INSP.buildCatalogSvg("main") + '" alt="단계" /></div>' : '') + '</div>';
       }).join("") + '</div>';
     } else if (s.layout === "사진 슬라이드") {
       var list = s.slideShape === "한 장씩" ? [s.imgType && s.imgType !== "none" ? s.imgType : "main"] : ["main", "skip", "bag_ohye"];
-      cardsHtml = '<div class="hf-slide-meta">🎞 슬라이드 · ' + (s.slideShape || "한 장씩") + ' · 자동넘김: ' + (s.slideAuto || "3초") + '</div>' +
-        '<div style="display:grid;grid-template-columns:' + (s.slideShape === "한 장씩" ? "1fr" : "1.3fr 0.8fr 0.8fr") + ';gap:8px">' +
-        list.map(function (m) { return '<div class="hf-sec-img-wrap" style="aspect-ratio:' + rCss + '" data-hf-act="toggle-img-picker"><img src="' + INSP.buildCatalogSvg(m) + '" alt="정물" /></div>'; }).join("") + '</div>';
+      cardsHtml = '<div class="hf-slide-meta">🎞 사진 슬라이드 · ' + (s.slideShape || "한 장씩") + ' · 자동: ' + (s.slideAuto || "3초") + ' · 비율: ' + s.imgRatio + '</div><div style="display:grid;grid-template-columns:' + (s.slideShape === "한 장씩" ? "1fr" : "1.3fr 0.8fr 0.8fr") + ';gap:8px">' + list.map(function (m) { return '<div class="hf-sec-img-wrap" style="aspect-ratio:' + rCss + '" data-hf-act="open-img-modal"><img src="' + INSP.buildCatalogSvg(m) + '" onerror="this.onerror=null;this.src=\'thumbs/handyfit/hf-hero-skip3.png\'" alt="정물" /></div>'; }).join("") + '</div>';
+    } else if (s.layout === "2열 비교") {
+      cardsHtml = '<div class="hf-shape-cards" style="grid-template-columns:repeat(2,1fr)"><div class="hf-card-box" style="background:#FFF1F2"><strong>❌ 일반 매장 풀세트</strong><p>협찬·광고 혼재 · 평균 138,400원 지출</p></div><div class="hf-card-box" style="background:#EFF6FF"><strong>✓ 고수템 5인 교차 조합</strong><p>사지 마 3종 제외 & 중고·0원 대안 69,000원</p></div></div>';
+    } else if (s.layout === "요금제 카드") {
+      cardsHtml = '<div class="hf-shape-cards" style="grid-template-columns:repeat(2,1fr)"><div class="hf-card-box" style="border:2px solid #0284C7"><strong>입문자 무료 플랜</strong><div style="font-size:17px;font-weight:900;color:#0284C7">0원 / 평생</div><p>무가입 1탭 고수 5명 교차 판정</p></div><div class="hf-card-box" style="border:2px solid #0284C7"><strong>창립 고수 멤버십</strong><div style="font-size:17px;font-weight:900;color:#0284C7">무료 (#001~#100)</div><p>가방 사진 1장+음성 3문장 10분 제작</p></div></div>';
+    } else if (s.layout === "후기 카드") {
+      var rev = cards.length ? cards : [{ t: "수영 입문 1개월 차 직장인", d: "클리어 도수로 바꿔서 2.5만 원 아꼈어요!" }, { t: "새벽반 2년 차 동호회장", d: "신입 회원에게 링크 하나로 끝냈습니다." }];
+      cardsHtml = '<div class="hf-shape-cards" style="grid-template-columns:repeat(2,1fr)">' + rev.map(function (c, ci) { return '<div class="hf-card-box"><div style="color:#F59E0B;font-size:12px">★★★★★ 검증 후기</div>' + cTxt(s, c, ci) + '</div>'; }).join("") + '</div>';
+    } else if (s.layout === "영상") {
+      var isSh = (s.videoRatio || "").indexOf("9:16") !== -1;
+      cardsHtml = '<div style="margin-top:12px;display:flex;justify-content:center"><div style="width:' + (isSh ? "220px" : "100%") + ';aspect-ratio:' + (isSh ? "9/16" : "16/9") + ';background:#0F172A;color:#FFF;border-radius:12px;display:grid;place-items:center;padding:14px;text-align:center"><div>▶️ <strong>' + (isSh ? "9:16 쇼츠 영상" : "16:9 와이드 영상") + '</strong><p style="font-size:11px;color:#94A3B8">' + (s.videoUrl || "https://youtu.be/gosutem-swim-demo") + '</p></div></div></div>';
     } else if (cards.length && /카드|체크|말풍선|2열|스택|배지|목록/.test(s.layout)) {
-      var cols = /체크|스택|목록/.test(s.layout) ? "1fr" : /2열/.test(s.layout) ? "repeat(2,1fr)" : "repeat(auto-fit,minmax(170px,1fr))";
-      cardsHtml = '<div class="hf-shape-cards" style="grid-template-columns:' + cols + '">' + cards.map(function (c, ci) {
-        return '<div class="hf-card-box"><span class="hf-card-ic">' + (s.layout === "말풍선" ? "💬" : "✓") + '</span><strong contenteditable="true" data-hf-card-t="' + ci + '" data-sec-id="' + s.id + '">' + c.t + '</strong><p contenteditable="true" data-hf-card-d="' + ci + '" data-sec-id="' + s.id + '">' + c.d + '</p></div>';
+      var cCols = (s.layout === "카드 3열" || s.layout === "카드") ? "repeat(" + (s.cardCols || 3) + ",1fr)" : /체크|스택|목록/.test(s.layout) ? "1fr" : "repeat(2,1fr)";
+      cardsHtml = '<div class="hf-shape-cards" style="grid-template-columns:' + cCols + '">' + cards.map(function (c, ci) {
+        var ic = c.ic || (s.layout === "말풍선" ? "💬" : "✓");
+        return '<div class="hf-card-box">' +
+          (s.showCardIcon !== false && ic !== "없음" ? ab("open-icon-modal", ic, ' class="hf-card-ic" style="border:0;cursor:pointer" data-card-idx="' + ci + '"') : '') +
+          (s.showCardImg ? '<div class="hf-sec-img-wrap" style="aspect-ratio:16/9;margin:4px 0 8px" data-hf-act="open-img-modal"><img src="' + INSP.buildCatalogSvg("main") + '" alt="카드" /></div>' : '') + cTxt(s, c, ci) + '</div>';
       }).join("") + '</div>';
     }
 
-    var imgBlock = (hasImg && s.layout !== "사진 슬라이드") ? ('<div class="hf-sec-img-wrap" style="aspect-ratio:' + rCss + '" data-hf-act="toggle-img-picker"><img src="' + INSP.buildCatalogSvg(s.imgType) + '" alt="' + s.name + '" /></div>') : "";
+    var imgBlock = (hasImg && s.layout !== "사진 슬라이드" && s.layout !== "영상") ? ('<div class="hf-sec-img-wrap" style="aspect-ratio:' + rCss + '" data-hf-act="open-img-modal"><img src="' + INSP.buildCatalogSvg(s.imgType) + '" onerror="this.onerror=null;this.src=\'thumbs/handyfit/hf-hero-skip3.png\'" alt="' + s.name + '" /></div>') : "";
     var isSplit = (hasImg && /비주얼|사진 \+ 글|지그재그/.test(s.layout)) && ed.viewport === "desktop";
-    return topBar + (isSplit ? ('<div class="hf-sec-split">' + (s.imgPos === "left" ? imgBlock + headBlock : headBlock + imgBlock) + '</div>' + cardsHtml)
+    var splitCols = s.imgSize === "크게" ? (s.imgPos === "left" ? "1.35fr 0.85fr" : "0.85fr 1.35fr") : "1.05fr 0.95fr";
+    return topBar + (isSplit ? ('<div class="hf-sec-split" style="grid-template-columns:' + splitCols + '">' + (s.imgPos === "left" ? imgBlock + headBlock : headBlock + imgBlock) + '</div>' + cardsHtml)
       : s.titlePos === "옆" ? ('<div class="hf-sec-split">' + headBlock + '<div>' + cardsHtml + imgBlock + '</div></div>')
       : (headBlock + cardsHtml + imgBlock));
   }
 
-  function renderStep2VisualCanvas(state, H, ed) {
-    var INSP = window.GOSU_LANDING_INSPECTOR;
-    var vis = ed.sections.filter(function (s) { return s.enabled !== false; });
-    var activeSec = ed.sections.find(function (s) { return s.id === ed.activeSecId; }) || vis[0] || ed.sections[0];
-    ed.activeSecId = activeSec.id;
-    var vpWidth = ed.viewport === "desktop" ? "100%" : ed.viewport === "tablet" ? "640px" : "390px";
-    var sizeMap = { "작게": "19px", "보통": "23px", "크게": "28px", "아주 크게": "34px" };
-    var ratioMap = { "와이드": "16 / 9", "기본": "4 / 3", "정사각": "1 / 1", "세로": "3 / 4" };
-    var navItems = ed.sections.filter(function (s) { return s.inTopNav && s.enabled !== false; });
-
-    var leftCol = '<aside class="hf-left-order">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong style="font-size:13px">페이지 순서</strong><span style="font-size:11px;color:#64748B">끌어서 순서 바꾸기</span></div>' +
-      '<div class="hf-order-item muted"><div><b>상단 메뉴</b><br><small>켜짐 · 메뉴 ' + navItems.length + '개</small></div></div>' +
-      '<div class="hf-order-list">' +
-      ed.sections.map(function (s, idx) {
-        var off = s.enabled === false;
-        return '<div class="hf-order-item ' + (s.id === ed.activeSecId ? "active" : "") + '" style="' + (off ? "opacity:0.48" : "") + '" draggable="true" data-hf-drag-idx="' + idx + '" data-hf-pick-sec="' + s.id + '">' +
-          '<div style="display:flex;align-items:center;gap:7px"><span class="hf-drag-handle">⋮⋮</span><div><b>' + s.name + (off ? " (숨김)" : "") + '</b><br><small>' + s.layout + '</small></div></div><span>⋯</span></div>';
-      }).join("") + '</div><button type="button" class="hf-add-sec-btn" data-hf-act="add-new-section">+ 섹션 추가</button></aside>';
-
-    var secsHtml = ed.sections.map(function (s, idx) {
-      if (s.enabled === false) return "";
-      var isAct = s.id === ed.activeSecId, hSize = sizeMap[s.headSize] || "24px", rCss = ratioMap[s.imgRatio] || "4 / 3", hasImg = s.imgType && s.imgType !== "none";
-      return '<section class="hf-canvas-sec ' + (isAct ? "active" : "") + '" data-hf-pick-sec="' + s.id + '" style="background:' + s.bg + ';color:' + s.fg + ';padding:' + s.padY + 'px 28px">' +
-        renderSectionShapeBody(s, idx, hSize, rCss, hasImg, isAct, ed) + '</section>';
-    }).join("");
-
-    var centerCol = '<div><div class="hf-sub-toolbar">' +
-      '<div style="display:flex;align-items:center;gap:6px"><button type="button" class="cs-icon-btn" data-hf-act="undo">↺</button><button type="button" class="cs-icon-btn" data-hf-act="redo">↻</button><span class="hf-saved-pill">● 저장됨</span></div>' +
-      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div class="cs-seg">' +
-      [["desktop", "🖥 데스크톱"], ["tablet", "📱 태블릿"], ["mobile", "📱 모바일"]].map(function (v) {
-        return '<button type="button" class="' + (ed.viewport === v[0] ? "active" : "") + '" data-hf-act="viewport" data-val="' + v[0] + '">' + v[1] + '</button>';
-      }).join("") + '</div><button type="button" class="btn-sm" data-hf-act="export-html">미리보기 ↗</button>' +
-      '<button type="button" class="btn-sm" style="background:#EEF2FF;color:#1D4ED8" data-hf-act="toggle-img-picker">🖼 정물 사진함</button></div></div>' +
-      INSP.renderImagePickerDrawer(ed, activeSec) +
-      '<div class="hf-canvas-viewport"><div class="hf-device-frame" style="max-width:' + vpWidth + '">' +
-      '<header class="hf-page-sticky-nav"><strong contenteditable="true">' + ed.title + '</strong>' +
-      '<div style="display:flex;align-items:center;gap:10px;font-size:11.5px;color:#475569">' +
-      navItems.map(function (n) { return '<span>' + n.name + '</span>'; }).join("") +
-      '<span class="hf-nav-cta">' + (ed.sections[0] ? ed.sections[0].cta : "무료 등록") + '</span></div></header>' +
-      secsHtml + '</div></div></div>';
-
-    return '<div class="hf-3col-grid">' + leftCol + centerCol + INSP.renderInspector(activeSec, ed) + '</div>' +
-      '<div class="hf-bottom-bar"><button type="button" class="btn-sec" data-hf-act="set-step" data-val="1">← 아이디어 수정</button><button type="button" class="hf-next-pill-btn" data-hf-act="set-step" data-val="3">폼 연결 →</button></div>';
-  }
-
-  function exportStandaloneHtml(state, ed, toast) {
-    var htmlSecs = ed.sections.filter(function (s) { return s.enabled !== false; }).map(function (s) {
-      return "<section data-track-sec='" + s.id + "' style='background:" + s.bg + ";color:" + s.fg + ";padding:" + s.padY + "px 28px'><small>" + s.badge + "</small><h2>" + s.headline + "</h2>" + (s.showDesc ? "<p>" + s.desc + "</p>" : "") + "</section>";
-    }).join("");
-    var fullDoc = "<!doctype html><html lang='ko'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + ed.title + "</title></head><body style='margin:0;font-family:Pretendard,sans-serif'><div style='max-width:720px;margin:0 auto'>" + htmlSecs + "</div></body></html>";
-    if (typeof Blob !== "undefined" && typeof URL !== "undefined" && URL.createObjectURL) {
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([fullDoc], { type: "text/html;charset=utf-8" }));
-      a.download = "curator-p-" + (ed.slug || ed.presetId.toLowerCase()) + "-index.html"; a.click();
-    }
-    if (toast) toast("미리보기 HTML 저장 완료");
-    return fullDoc;
-  }
-
-  return { renderSectionShapeBody: renderSectionShapeBody, renderStep2VisualCanvas: renderStep2VisualCanvas, exportStandaloneHtml: exportStandaloneHtml };
+  return { renderSectionShapeBody: renderSectionShapeBody };
 })();
