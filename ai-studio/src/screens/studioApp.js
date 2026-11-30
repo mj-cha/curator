@@ -1,4 +1,4 @@
-/* 고수하우스 AI 업무 스튜디오 v3.0 컨트롤러 (src/screens/studioApp.js · 15KB 이하) */
+/* 고수하우스 AI 스튜디오 컨트롤러 (studioApp.js) */
 (function () {
   var R = window.GOSU_ROBOMD_DATA, H = window.GOSU_HANDYFIT_DATA, E = window.GOSU_STUDIO_ENGINE;
   var C = window.GOSU_CANVAS_RENDERER, V = window.GOSU_STUDIO_VIEWS, CS = window.GOSU_CS_HUB;
@@ -17,7 +17,7 @@
   var state = {
     bizUnit: "all", menu: "landing", studioTab: "copy",
     csItems: CS ? CS.loadCatalog() : [], csFolder: "ppt_all", csViewMode: "card", csTag: "", csQuery: "",
-    csSelectedId: "baze-ppt-001", csTreeOpen: true, csLeftWidthPct: 45, csCardMinPx: 175, csSlideRatio: "4:3", csDrawerCols: 2, csSlideIdx: 0,
+    csSelectedId: "real-02", csTreeOpen: true, csLeftWidthPct: 35, csCardMinPx: 185, csSlideRatio: "16:9", csDrawerCols: 2, csSlideIdx: 0,
     imgFilter: "all", selectedImgId: "IMG-01", imgAngle: "탑뷰(Flat-lay)", imgRatio: "4:5", imgStyle: "실사 정물 Flat-lay", imgRefCount: 1, imgWebSearch: true,
     selectedVidId: "VID-01", vidCutIdx: 0, vidDuration: 15, vidSafeZone: true,
     selectedTplId: "TPL-01", tplTheme: "dark-lime", selectedLandingId: "LND-01", selectedPersonaId: "PER-01", selectedPinId: "PIN-01", customCopyText: "", selectedQrUtmId: "UTM-01"

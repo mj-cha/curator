@@ -6,7 +6,7 @@ window.GOSU_GUIDE_CONTENT = (function () {
     if (!state.gcMode) state.gcMode = "guide";
     if (!state.gcGuideGroupIdx) state.gcGuideGroupIdx = 0;
     if (!state.gcGuideItemIdx) state.gcGuideItemIdx = 0;
-    if (!state.gcContentTab) state.gcContentTab = "brand";
+    if (!state.gcContentTab) state.gcContentTab = "script";
     if (state.gcReelSetIdx === undefined) state.gcReelSetIdx = 0;
     if (!state.gcBrands) {
       try { var s = JSON.parse(localStorage.getItem(BRANDS_KEY) || "null"); if (Array.isArray(s) && s.length) state.gcBrands = s; } catch (e) {}
@@ -67,11 +67,9 @@ window.GOSU_GUIDE_CONTENT = (function () {
     state.gcActiveBrandId = curBrand.id;
     var sc = getActiveScript(state, curBrand), CPV = window.GOSU_CONTENT_PLAN_VIEW;
 
-    mount.innerHTML =
-      '<div class="panel-head"><h2>🧭 핸디핏 5단계 시작 가이드 & 콘텐츠 기획(릴스 4세트·촬영가이드·메타 광고 4세트)</h2><div class="cs-seg">' +
-      '<button type="button" class="' + (state.gcMode === "guide" ? "active" : "") + '" data-gc-act="set-mode" data-val="guide">① 시작 가이드 (5단계)</button>' +
-      '<button type="button" class="' + (state.gcMode === "content" ? "active" : "") + '" data-gc-act="set-mode" data-val="content">⑤ 콘텐츠 기획 4탭 · 촬영가이드 PDF</button></div></div>' +
-      (state.gcMode === "guide" ? renderStartGuide(state) : (CPV ? CPV.renderContent4Tabs(state, curBrand, sc) : ""));
+    mount.innerHTML = (state.gcMode === "guide"
+      ? '<div class="panel-head"><h2>🧭 스튜디오 5단계 시작 가이드</h2><button type="button" class="btn-sm" data-gc-act="set-mode" data-val="content">콘텐츠 기획으로 이동 →</button></div>' + renderStartGuide(state)
+      : '<div class="panel-head"><h2>✨ 콘텐츠 기획 — 릴스 4세트 대본 · 촬영가이드 · 메타 광고 4세트</h2></div>' + (CPV ? CPV.renderContent4Tabs(state, curBrand, sc) : ""));
     var bSel = document.getElementById("gc-brand-sel");
     if (bSel) bSel.onchange = function (e) { state.gcActiveBrandId = e.target.value; state.gcReelSetIdx = 0; render(state, H); };
   }

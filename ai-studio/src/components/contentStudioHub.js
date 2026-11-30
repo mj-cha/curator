@@ -1,6 +1,6 @@
 /* 컨텐츠 스튜디오 전사 템플릿 허브 (src/components/contentStudioHub.js · 15KB 이하) */
 window.GOSU_CS_HUB = (function () {
-  var STORAGE_KEY = "gosu-house-cs-catalog-v6";
+  var STORAGE_KEY = "gosu-house-cs-catalog-v7";
   var SIDEBAR_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
   var SHORT_TAGS = ["IR피치덱", "표지맛집", "직각속지", "오픈가로선속지", "별첨표", "사업계획서"];
 
@@ -87,8 +87,9 @@ window.GOSU_CS_HUB = (function () {
         filtered.map(function (it) {
           var isSel = sel && it.id === sel.id, cnt = it.slideCount || (it.slides ? it.slides.length : 8);
           var badge = it.source === "baze" ? "Baze" : it.source === "local_pptx" ? "로컬PPT" : it.source === "miricanvas" ? "미리캔버스" : "로보엠디";
-          return '<article class="cs-43-card' + (isSel ? " selected" : "") + '"><div class="cs-43-thumb" data-cs-pick="' + it.id + '"><img src="' + D.getThumbUrl(it) + '" alt="' + it.title + '"/><span class="cs-thumb-badge">' + badge + '</span><span class="cs-thumb-count">' + cnt + '장</span></div>' +
-            '<div class="cs-43-info"><h3 data-cs-pick="' + it.id + '">' + it.title + '</h3><p class="cs-43-note">' + (it.note || "") + '</p><div class="cs-43-foot"><button class="btn-sm" data-cs-pick="' + it.id + '">장표(' + cnt + ')</button><div style="display:flex;gap:4px"><button class="btn-sm cs-btn-del" data-cs-del="' + it.id + '">삭제</button><button class="btn-sm cs-btn-green" data-cs-send-studio="' + it.id + '">만들기</button></div></div></div></article>';
+          var cRatio = it.ratio === "4:3" ? "4 / 3" : it.type === "ppt_template" ? "16 / 9" : "4 / 3";
+          return '<article class="cs-43-card' + (isSel ? " selected" : "") + '"><div class="cs-43-thumb" style="aspect-ratio:' + cRatio + '" data-cs-pick="' + it.id + '"><img src="' + D.getThumbUrl(it) + '" style="object-fit:' + (it.type === "ppt_template" ? "contain" : "cover") + '" alt="' + it.title + '" loading="lazy"/><span class="cs-thumb-badge">' + badge + (it.ratio ? " · " + it.ratio : "") + '</span><span class="cs-thumb-count">' + cnt + '장</span></div>' +
+            '<div class="cs-43-info"><h3 data-cs-pick="' + it.id + '">' + it.title + '</h3><p class="cs-43-note">' + (it.note || "") + '</p><div class="cs-43-foot"><button class="btn-sm" data-cs-pick="' + it.id + '">장표(' + cnt + ')</button><div style="display:flex;gap:4px">' + (it.driveSlidesUrl ? '<a class="btn-sm cs-btn-green" style="text-decoration:none" href="' + it.driveSlidesUrl + '" target="_blank" rel="noopener">뷰어↗</a>' : '<button class="btn-sm cs-btn-green" data-cs-send-studio="' + it.id + '">만들기</button>') + '<button class="btn-sm cs-btn-del" data-cs-del="' + it.id + '">삭제</button></div></div></div></article>';
         }).join("") + '</div>';
     }
 
@@ -128,11 +129,13 @@ window.GOSU_CS_HUB = (function () {
     var csSplitBtn = t.closest("[data-cs-split]");
     if (csSplitBtn) { state.csLeftWidthPct = Number(csSplitBtn.getAttribute("data-cs-split")); renderHub(state); return true; }
     var csRatioBtn = t.closest("[data-cs-ratio]");
-    if (csRatioBtn) { state.csSlideRatio = csRatioBtn.getAttribute("data-cs-ratio"); renderHub(state); return true; }
+    if (csRatioBtn) { state.csSlideRatio = csRatioBtn.getAttribute("data-cs-ratio"); state.csSlideRatioAuto = false; renderHub(state); return true; }
+    var csEmbedBtn = t.closest("[data-cs-embed]");
+    if (csEmbedBtn) { state.csEmbedDrive = csEmbedBtn.getAttribute("data-cs-embed") === "on"; renderHub(state); return true; }
     var csColsBtn = t.closest("[data-cs-cols]");
     if (csColsBtn) { state.csDrawerCols = Number(csColsBtn.getAttribute("data-cs-cols")); renderHub(state); return true; }
     var csSlideCard = t.closest("[data-cs-slide-idx]");
-    if (csSlideCard) { state.csSlideIdx = Number(csSlideCard.getAttribute("data-cs-slide-idx")); renderHub(state); return true; }
+    if (csSlideCard) { state.csSlideIdx = Number(csSlideCard.getAttribute("data-cs-slide-idx")); state.csEmbedDrive = false; renderHub(state); return true; }
     var csSlideNav = t.closest("[data-cs-slide-nav]");
     if (csSlideNav) {
       var dir = Number(csSlideNav.getAttribute("data-cs-slide-nav"));
@@ -172,7 +175,7 @@ window.GOSU_CS_HUB = (function () {
     var csPath = t.closest("[data-cs-copy-path]");
     if (csPath) {
       var pObj = state.csItems.find(function (x) { return x.id === csPath.getAttribute("data-cs-copy-path"); });
-      if (pObj) copyText("G:\\내 드라이브\\@ GOSUTEM\\06. 마케팅_채널_콘텐츠\\03_PPT_발표장표_산출물\\" + (pObj.note || pObj.title).replace(/^원본:\s*/, ""), "원본 파일 경로");
+      if (pObj) copyText("G:\\내 드라이브\\00. AI 컨텍스트\\00. 전사_AI노하우 및 레퍼런스\\" + (pObj.relPath || (pObj.note || pObj.title).replace(/^드라이브 원본:\s*/, "")).replace(/\//g, "\\"), "드라이브 원본 경로");
       return true;
     }
     var csDel = t.closest("[data-cs-del]");
@@ -182,7 +185,7 @@ window.GOSU_CS_HUB = (function () {
       saveCatalog(state.csItems); renderHub(state); toast(delId + " 삭제 완료"); return true;
     }
     var csPick = t.closest("[data-cs-pick]");
-    if (csPick && !t.closest("input")) { state.csSelectedId = csPick.getAttribute("data-cs-pick"); state.csSlideIdx = 0; renderHub(state); return true; }
+    if (csPick && !t.closest("input")) { state.csSelectedId = csPick.getAttribute("data-cs-pick"); state.csSlideIdx = 0; state.csSlideRatioAuto = true; renderHub(state); return true; }
     return false;
   }
 

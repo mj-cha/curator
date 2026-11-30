@@ -120,6 +120,9 @@ const DB = ctx.window.GOSU_ERP_DB;
 
 assert.equal(BIZ.length, 6, "고수하우스 전사 5대 사업부 + 전체 통합(6개 탭) 로드 확인");
 assert.equal(ctx.window.GOSU_CS_PPT_REAL.length, 27, "실제 PPT/PPTX 27종 로드 확인");
+assert.equal(ctx.window.GOSU_CS_PPT_REAL.every((x) => x.driveId && x.driveSlidesUrl), true, "실제 PPT 27종 구글 슬라이드·드라이브 공식 뷰어 직결 확인");
+const drawerHtml = ctx.window.GOSU_CS_DRAWER.renderDrawer(ctx.window.GOSU_CS_PPT_REAL[0], {});
+assert.ok(drawerHtml.includes("16 / 9") && drawerHtml.includes("docs.google.com/presentation/d/"), "PPT 뷰어: 16:9 비율 및 공식 벡터 뷰어 렌더링 확인");
 assert.equal(ctx.window.GOSU_HF_IMPORTED.list.length, 21, "핸디핏 실제 생성 랜딩 21종 임포트 확인");
 assert.equal(ctx.window.GOSU_HF_IMPORTED.images.length, 44, "핸디핏 실사 44장 임포트 확인");
 assert.ok(ctx.window.GOSU_SIDE_NAV, "좌측 접이식 사이드바 모듈 로드 확인");
