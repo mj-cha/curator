@@ -1,0 +1,36 @@
+/* 고수하우스 ERP v4.0 6대 기둥 전용 스타일 (15KB 이하) */
+.erp4-status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; }
+.erp4-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.erp4-kpi { text-align: left; background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font-family: inherit; transition: border-color .15s, transform .15s; }
+.erp4-kpi:hover { border-color: #2563EB; transform: translateY(-1px); }
+.erp4-kpi span { font-size: 12px; font-weight: 700; color: #64748B; }
+.erp4-kpi b { font-size: 20px; font-weight: 900; color: #0F172A; }
+.erp4-kpi small { font-size: 11.5px; color: #2563EB; font-weight: 700; }
+
+.erp4-add-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.erp4-add-row input { flex: 1; min-width: 140px; }
+.erp4-add-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px; }
+.erp4-list { display: grid; gap: 8px; }
+.erp4-apr-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #FAF9F5; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; }
+.erp4-pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+.erp4-pill.wait { background: #FEF3C7; color: #92400E; }
+.erp4-pill.ok { background: #DCFCE7; color: #166534; }
+.erp4-pill.hold { background: #FEE2E2; color: #991B1B; }
+
+.erp4-emp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; }
+.erp4-emp-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.erp4-emp-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 3px; }
+.erp4-emp-card p { color: #475569; margin-top: 4px; font-size: 11.5px; line-height: 1.4; }
+
+.erp4-proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.erp4-proj-card h3 { font-size: 15.5px; font-weight: 900; color: #0F172A; }
+.erp4-bar { height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.erp4-bar > div { height: 100%; background: linear-gradient(90deg, #2563EB, #0EA5E9); transition: width .2s; }
+.erp4-todos { display: grid; gap: 5px; margin-top: 6px; }
+.erp4-todo { display: flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; padding: 4px 6px; background: #F8FAFC; border-radius: 6px; }
+.erp4-todo.done span { text-decoration: line-through; color: #94A3B8; }
+
+.erp4-art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.erp4-art-card { min-height: 145px; }
+.erp4-sim-box { background: #EFF6FF; border: 1px solid #93C5FD; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.erp4-sim-res { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 12px; margin-top: 8px; white-space: pre-wrap; font-size: 12.5px; line-height: 1.55; }

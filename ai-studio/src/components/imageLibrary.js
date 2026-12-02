@@ -45,14 +45,15 @@ window.GOSU_IMG_LIB = (function () {
       '</div></div></div></div>';
   }
 
+  function isActive(state) {
+    return !!(state && (state.menu === "images" || (state.menu === "archive" && state.archiveTab === "images")));
+  }
+
   function render(state) {
     var mount = document.getElementById("img-lib-mount"), DB = window.GOSU_IMAGE_DB;
     if (!mount || !DB) return;
     ensure(state);
     var list = filtered(state, DB), every = DB.all();
-    var title = document.getElementById("erp-active-flow-title"), desc = document.getElementById("erp-biz-desc");
-    if (title) title.textContent = "이미지 관리";
-    if (desc) desc.textContent = "핸디핏에서 만든 사진과 유튜버 실사 가방을 한곳에서 보고, 눌러서 크게 보거나 랜딩에 바로 넣습니다.";
 
     mount.innerHTML = '<div class="panel-card il-wrap">' +
       '<div class="il-head"><div><h2>이미지 관리</h2><small id="il-count">총 ' + every.length + '장 · 지금 ' + list.length + '장 표시</small></div>' +
@@ -89,7 +90,7 @@ window.GOSU_IMG_LIB = (function () {
   }
 
   function handleClick(t, state, setMenu, copyText, toast) {
-    var DB = window.GOSU_IMAGE_DB; if (!DB || state.menu !== "images") return false;
+    var DB = window.GOSU_IMAGE_DB; if (!DB || !isActive(state)) return false;
     window.GOSU_IMG_LIB._toast = toast;
     var el;
     if ((el = t.closest("[data-il-cat]"))) { state.ilCat = el.getAttribute("data-il-cat"); render(state); return true; }
@@ -129,10 +130,10 @@ window.GOSU_IMG_LIB = (function () {
     document.addEventListener("click", function (e) {
       var APP = window.GOSU_APP; if (!APP) return;
       var t = e.target;
-      if (t.closest('[data-menu-btn="images"]') || (APP.state.menu === "images" && t.closest("[data-biz-unit]"))) {
-        setTimeout(function () { if (APP.state.menu === "images") render(APP.state); }, 0); return;
+      if (t.closest('[data-menu-btn="images"]') || t.closest('[data-archive-tab="images"]') || (isActive(APP.state) && t.closest("[data-biz-unit]"))) {
+        setTimeout(function () { if (isActive(APP.state)) render(APP.state); }, 0); return;
       }
-      if (APP.state.menu === "images") handleClick(t, APP.state, APP.setMenu, copyText, toast);
+      if (isActive(APP.state)) handleClick(t, APP.state, APP.setMenu, copyText, toast);
     });
   }
 

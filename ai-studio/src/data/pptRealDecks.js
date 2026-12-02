@@ -1,12 +1,12 @@
 /* 실제 다운로드된 드라이브 PPTX 원본 27종 큐레이션 카탈로그 + Google Drive/Slides 공식 벡터 뷰어 ID 1:1 직결 (src/data/pptRealDecks.js · 15KB 이하) */
 window.GOSU_CS_PPT_REAL = (function () {
   var D = [
-    ["real-02","[추천 #1 · 직각속지] 모던 아키텍처 IR Deck (21장)",21,"16:9","gosutem","IR피치덱|직각속지|표지맛집|전사공용","03_전사_PPT템플릿_원본/PPT템플릿(미리캠퍼스)_IR Deck_Type_A_v1.0(2026.11.25).pptx","baze","1DxfofKlAKbKmiSqZt_Lng3zP_JkYNfjD"],
-    ["real-10","[추천 #2 · 다크IR] 블랙 하이라이트 IR Deck (21장)",21,"16:9","gosutem","IR피치덱|표지맛집|다크테마|전사공용","03_전사_PPT템플릿_원본/고수템_사업계획서_(10)_v1.0(2026.11.25).pptx","local_pptx","1VHk-PZkJgprnnHF-YLGjmkhpWrTr41T-"],
-    ["real-20","[추천 #3 · 화이트표지] 비대칭 에디토리얼 IR Deck (19장)",19,"16:9","gosutem","IR피치덱|표지맛집|화이트|전사공용","03_전사_PPT템플릿_원본/고수템_사업계획서_(4)_v1.0(2026.11.25).pptx","local_pptx","1fPleWKO76we2tpK-8Q2P05Q6FiPnLYaz"],
-    ["real-21","[추천 #4 · 오픈가로선속지] 상단 실선 미니멀 IR Deck (13장)",13,"16:9","gosutem","IR피치덱|오픈가로선속지|사업계획서|전사공용","03_전사_PPT템플릿_원본/고수템_사업계획서_(5)_v1.0(2026.11.25).pptx","local_pptx","1vgWjoMvV03ki8GDrih6YdEIds7s8KxDT"],
-    ["real-19","[추천 #5 · 심플라인] 좌측 세로선 Minimal IR Deck (19장)",19,"16:9","gosutem","IR피치덱|사업계획서|미니멀|전사공용","03_전사_PPT템플릿_원본/고수템_사업계획서_(3)_v1.0(2026.11.25).pptx","local_pptx","1eo4WykD-_Ece2AaIoTZT0hZbTruc5t2j"],
-    ["real-27","[추천 #6 · 별첨표] Business OKR 실버 미니멀 (8장)",8,"16:9","mkt","OKR|별첨표|실제파일|전사공용","03_전사_PPT템플릿_원본/Template_Businees OKR/assets/Business OKR.pptx","local_pptx","1T5frpaxy5QYaydpr6g7G8di9OaXCRD8h"],
+    ["real-02","[추천 #1 · 직각속지] 모던 직각 아키텍처 IR (21p)",21,"16:9","gosutem","IR피치덱|직각속지|표지맛집|전사공용","00_전사_PPT템플릿_통합폴더/템플릿_[미리캔버스]_[IR피치덱_모던직각아키텍처_21p]_[라이트그레이_오렌지레드].pptx","baze","1DxfofKlAKbKmiSqZt_Lng3zP_JkYNfjD"],
+    ["real-10","[추천 #2 · 다크IR] 다크 임팩트 시장도식 IR (21p)",21,"16:9","gosutem","IR피치덱|표지맛집|다크테마|전사공용","00_전사_PPT템플릿_통합폴더/템플릿_[미리캔버스]_[IR피치덱_다크임팩트시장도식_21p]_[매트블랙_옐로우].pptx","local_pptx","1VHk-PZkJgprnnHF-YLGjmkhpWrTr41T-"],
+    ["real-20","[추천 #3 · 화이트표지] 비대칭 에디토리얼 IR (19p)",19,"16:9","gosutem","IR피치덱|표지맛집|화이트|전사공용","00_전사_PPT템플릿_통합폴더/템플릿_[미리캔버스]_[IR피치덱_비대칭에디토리얼_19p]_[화이트_옐로우].pptx","local_pptx","1fPleWKO76we2tpK-8Q2P05Q6FiPnLYaz"],
+    ["real-21","[추천 #4 · 클린속지] 스타트업 클린포커스 IR (13p)",13,"16:9","gosutem","IR피치덱|오픈가로선속지|사업계획서|전사공용","00_전사_PPT템플릿_통합폴더/템플릿_[미리캔버스]_[IR피치덱_스타트업클린포커스_13p]_[화이트_블루].pptx","local_pptx","1vgWjoMvV03ki8GDrih6YdEIds7s8KxDT"],
+    ["real-19","[추천 #5 · 심플라인] 좌측 세로선 미니멀 IR (19p)",19,"16:9","gosutem","IR피치덱|사업계획서|미니멀|전사공용","00_전사_PPT템플릿_통합폴더/템플릿_[미리캔버스]_[IR피치덱_좌측세로선미니멀_19p]_[화이트_옐로우].pptx","local_pptx","1eo4WykD-_Ece2AaIoTZT0hZbTruc5t2j"],
+    ["real-27","[추천 #6 · 별첨표] 비즈니스 OKR 실버 미니멀 (8p)",8,"16:9","mkt","OKR|별첨표|실제파일|전사공용","00_전사_PPT템플릿_통합폴더/템플릿_[비즈니스OKR]_[핵심목표및지표점검리포트_8p]_[실버그레이_블랙].pptx","local_pptx","1T5frpaxy5QYaydpr6g7G8di9OaXCRD8h"],
     ["real-06","[블루IR] 피라미드 시장규모 IR Deck (21장)",21,"16:9","gosutem","IR피치덱|사업계획서|전사공용","03_전사_PPT템플릿_원본/갓백_(1)_v1.0(2026.11.25).pptx","local_pptx","1N0kYvdk1dorU2l4aWs82_yw9h_0goYSZ"],
     ["real-08","[벤치마킹 97선] 실제 스타트업 도식·플로우 모음 (97장)",97,"16:9","cea","제안서|도식벤치마킹|전사공용","03_전사_PPT템플릿_원본/강의안_제작을_위한_PPT_벤치마킹_v1.0(2026.11.25).pptx","baze","1Q297Tg2eBgBA8M_E5HCZ7Xzkihza7Ppq"],
     ["real-03","[표중심] 심플 표 형식 성과 보고서 (30장)",30,"16:9","mkt","제안서|별첨표|전사공용","03_전사_PPT템플릿_원본/PPT템플릿(미리캠퍼스)_사업 성과 보고_Type_A_v1.0(2026.11.25).pptx","baze","1Hxs68GLfT-wG30QhlChOS6sHIxlbsmtU"],
