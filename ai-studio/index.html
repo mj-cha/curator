@@ -9,105 +9,90 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1" />
 <meta name="theme-color" content="#2563EB" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="src/styles/studio.css?v=37" />
-<link rel="stylesheet" href="src/styles/erpModules.css?v=37" />
-<link rel="stylesheet" href="src/styles/sideNav.css" />
-<link rel="stylesheet" href="src/styles/imageLibrary.css" />
+<link rel="stylesheet" href="src/styles/studio.css?v=40" />
+<link rel="stylesheet" href="src/styles/erpModules.css?v=40" />
+<link rel="stylesheet" href="src/styles/sideNav.css?v=40" />
+<link rel="stylesheet" href="src/styles/imageLibrary.css?v=40" />
+<link rel="stylesheet" href="src/styles/erpV4.css?v=40" />
 </head>
 <body>
 <div class="app-shell">
 <aside class="sn-side" id="side-nav-mount"></aside>
 <main class="main-stage">
 <section class="erp-biz-bar">
-<div><div class="erp-biz-title"><span id="erp-active-flow-title">① 랜딩·설문 캠페인 (1→4단계)</span></div><small id="erp-biz-desc">1~4단계 순서대로 누르면 끝납니다.</small></div>
+<div><div class="erp-biz-title"><span id="erp-active-flow-title">1. 운영·직원 관제실</span></div><small id="erp-biz-desc">AI 직원 12명·대표 결재·고객원장·실시간 DB를 한 화면에서 관제합니다.</small></div>
 <div class="erp-biz-chips">
 <button class="biz-chip active" data-biz-unit="all">전체</button><button class="biz-chip" data-biz-unit="gosutem">고수템</button><button class="biz-chip" data-biz-unit="cea">CEA 교육</button><button class="biz-chip" data-biz-unit="blog">블로그·쿠팡</button><button class="biz-chip" data-biz-unit="mkt">마케팅·SNS</button><button class="biz-chip" data-biz-unit="lab">대학원·연구</button>
 </div>
 </section>
-<section data-menu-panel="landing"><div class="panel-card"><div id="hf-editor-mount"></div></div></section>
-<section data-menu-panel="studio" hidden>
-<div class="panel-card"><div class="hf-top-header"><strong>② 블로그·릴스·사진 3단계 제작 위저드</strong>
+
+<section data-menu-panel="ops"><div id="ops-command-mount"></div></section>
+<section data-menu-panel="projects" hidden><div id="projects-board-mount"></div></section>
+
+<section data-menu-panel="exec" hidden>
+<div class="panel-card"><div class="hf-top-header"><strong>3. AI 솔루션 실행실 — 캠페인 · 설문 · UTM · 콘텐츠 · 카드뉴스</strong>
 <div class="hf-stepper">
-<button class="hf-step-item active" data-studio-tab="copy"><span class="hf-step-dot done">1</span><span>1단계: 원고·대본</span></button><span class="hf-step-line"></span>
-<button class="hf-step-item" data-studio-tab="image"><span class="hf-step-dot">2</span><span>2단계: 정물 사진</span></button><span class="hf-step-line"></span>
-<button class="hf-step-item" data-studio-tab="video"><span class="hf-step-dot">3</span><span>3단계: 9:16 릴스</span></button><span class="hf-step-line"></span>
-<button class="hf-step-item" data-studio-tab="design"><span class="hf-step-dot">+</span><span>배너(9종)</span></button><span class="hf-step-line"></span>
-<button class="hf-step-item" data-studio-tab="shopmy"><span class="hf-step-dot">★</span><span>ShopMy 카드뉴스(5장)</span></button>
+<button class="hf-step-item active" data-exec-tab="landing"><span class="hf-step-dot done">1</span><span>랜딩·홈페이지</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-exec-tab="form"><span class="hf-step-dot">2</span><span>설문 폼·이탈 분석</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-exec-tab="utm"><span class="hf-step-dot">3</span><span>UTM 단축링크</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-exec-tab="content"><span class="hf-step-dot">4</span><span>원고·릴스 대본</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-exec-tab="shopmy"><span class="hf-step-dot">5</span><span>ShopMy 카드뉴스·배너</span></button>
 </div></div></div>
-<div data-studio-view="copy">
-<div class="panel-card"><div class="panel-head"><h2>1단계 · 원고·대본 작성 (금지어 자동 정화)</h2></div>
-<div class="form-grid"><label>말투 선택<select id="copy-persona-sel"></select></label><label>하단 고정 안내문<select id="copy-pin-sel"></select></label></div>
-<label class="field-label">초안 입력·수정<textarea id="copy-custom-in" rows="4"></textarea></label><div id="copy-guard-status"></div>
-<label class="field-label">교정 완료 원고<textarea id="copy-result-box" class="code-box" rows="7" readonly></textarea></label>
-<div class="btn-row"><button class="btn-pri" id="btn-copy-clean-text">📋 완성 원고 복사</button><button class="btn-sec" data-menu-btn="guide" data-guide-mode="content">🎬 4단 대본 & 촬영표 PDF →</button></div></div>
-<div class="hf-bottom-bar"><span>원고 작성 후 정물 사진을 만드세요.</span><button class="hf-next-pill-btn" data-studio-tab="image">다음: 2단계 정물 사진 →</button></div>
-</div>
-<div data-studio-view="image" hidden>
-<div class="studio-workspace"><div>
-<div class="panel-card"><div class="panel-head"><h2>2단계 · 실물 정물 사진 (인물 0%)</h2>
-<div class="chip-row"><button class="chip-btn active" data-img-filter="all">전체(66)</button><button class="chip-btn" data-img-filter="gosutem">고수템(7)</button><button class="chip-btn" data-img-filter="cea">CEA 표지(24)</button><button class="chip-btn" data-img-filter="robomd30">로보엠디 30종</button><button class="chip-btn" data-img-filter="beauty">뷰티(2)</button><button class="chip-btn" data-img-filter="tech">테크(3)</button></div></div><div id="img-tpl-grid" class="tpl-grid"></div></div>
-<div class="panel-card"><div class="panel-head"><h2>구도 · 비율 · 옵션</h2></div>
-<div class="form-grid">
-<label>구도<select id="img-angle-sel"><option value="탑뷰(Flat-lay)">탑뷰 (Flat-lay)</option><option value="라벨 초접사">라벨 접사</option><option value="정면 분할">좌우 분할</option><option value="측면 45°">측면 45°</option></select></label>
-<label>비율<select id="img-ratio-sel"><option value="4:5">4:5 피드</option><option value="1:1">1:1 정사각</option><option value="3:4">3:4 상세</option><option value="9:16">9:16 릴스</option><option value="16:9">16:9 와이드</option></select></label>
-<label>스타일<select id="img-style-sel"><option value="실사 정물 Flat-lay">실사 정물 Flat-lay</option><option value="성분·라벨 매크로 접사">성분·라벨 접사</option><option value="영수증·가격표 대조">영수증·총비용 대조</option><option value="플랫 인포그래픽">인포그래픽</option></select></label>
-</div>
-<label class="field-label">강조 문구<input type="text" id="img-chain-input" /></label>
-<div class="form-grid"><label>엔진<select id="img-api-provider"><option value="local_flatlay">무료 정물 캔버스</option><option value="gemini_imagen">Gemini Imagen 3</option><option value="openai_gpt_image">OpenAI gpt-image-1</option></select></label><label>API 키<input type="password" id="img-api-key" /></label></div>
-<label class="field-label">지시문<textarea id="img-prompt-output" class="code-box" rows="2" readonly></textarea></label>
-<div class="btn-row"><button class="btn-pri" id="btn-gen-api-image">✨ 사진 그리기</button><button class="btn-sec" id="btn-dl-image">📥 PNG 저장</button><button class="btn-sec" id="btn-copy-img-prompt">복사</button></div>
-</div></div><div class="panel-card"><div class="panel-head"><h2>미리보기</h2></div><div class="canvas-box"><img id="img-real-preview" alt="실사 표지 미리보기" style="display:none;width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #E2E8F0" /><canvas id="cv-image-studio" class="preview-cv" width="1080" height="1350"></canvas></div></div></div>
-<div class="hf-bottom-bar"><button class="btn-sec" data-studio-tab="copy">← 1단계 원고</button><button class="hf-next-pill-btn" data-studio-tab="video">다음: 3단계 9:16 릴스 →</button></div>
-</div>
-<div data-studio-view="video" hidden>
-<div class="studio-workspace"><div>
-<div class="panel-card"><div class="panel-head"><h2>3단계 · 9:16 릴스 6선</h2></div><div id="vid-tpl-list" class="tpl-grid"></div></div>
-<div class="panel-card"><div class="panel-head"><h2>컷별 자막</h2>
-<div class="form-grid"><label>길이<select id="vid-dur-sel"><option value="12">12초</option><option value="15" selected>15초</option><option value="30">30초</option></select></label><label><span><input type="checkbox" id="vid-safe-chk" checked /> 안전영역</span></label></div></div>
-<div class="table-wrap"><table><thead><tr><th>단계</th><th>장면</th><th>자막</th><th>의도</th><th>선택</th></tr></thead><tbody id="vid-cuts-table"></tbody></table></div></div></div>
-<div class="panel-card"><div class="panel-head"><h2>미리보기</h2><button class="btn-pri" id="btn-dl-video-frame">📥 PNG 저장</button></div><div class="canvas-box"><canvas id="cv-video-studio" class="preview-cv" width="1080" height="1920"></canvas></div></div></div>
-<div class="hf-bottom-bar"><button class="btn-sec" data-studio-tab="image">← 2단계 사진</button><button class="hf-next-pill-btn" data-studio-tab="design">배너 만들기 →</button></div>
-</div>
-<div data-studio-view="design" hidden>
-<div class="studio-workspace"><div>
-<div class="panel-card"><div class="panel-head"><h2>카드뉴스 배너 9선</h2></div><div id="design-tpl-list" class="tpl-grid"></div></div>
-<div class="panel-card"><div class="panel-head"><h2>제목 · 테마</h2></div>
-<div class="form-grid"><label>테마<select id="design-theme-sel"><option value="dark-lime">다크 & 라임</option><option value="paper-ink">웜페이퍼 & 먹색</option><option value="ocean-gold">오션블루 & 골드</option></select></label></div>
-<label class="field-label">제목<textarea id="design-headline-in" rows="2"></textarea></label><label class="field-label">설명<input type="text" id="design-subhead-in" /></label>
-<div class="btn-row"><button class="btn-pri" id="btn-dl-design">📥 PNG 저장</button></div></div></div>
-<div class="panel-card"><div class="panel-head"><h2>미리보기</h2></div><div class="canvas-box"><canvas id="cv-design-studio" class="preview-cv" width="1080" height="1350"></canvas></div></div></div>
-<div class="hf-bottom-bar"><button class="btn-sec" data-studio-tab="video">← 9:16 릴스</button><button class="hf-next-pill-btn" data-menu-btn="landing">완료: ① 캠페인 →</button></div>
-</div>
-<div data-studio-view="shopmy" hidden><div id="shopmy-carousel-mount"></div></div>
-</section>
-<section data-menu-panel="cshub" hidden>
-<div class="panel-card"><div class="hf-top-header"><h2>③ PPT 발표자료 & 디자인 허브 (102종)</h2>
-<div class="chip-row"><input type="text" id="cs-search-in" placeholder="검색…" /><select id="cs-new-src"><option value="baze">Baze PPT</option><option value="local_pptx">로컬 PPTX</option><option value="miricanvas">미리캔버스♥</option><option value="robomd">로보엠디</option></select><input type="text" id="cs-new-title" placeholder="이름" /><button class="btn-pri" id="btn-cs-add">+ 등록</button></div>
-</div><div id="cs-hub-mount"></div></div>
-</section>
-<section data-menu-panel="home" hidden>
-<div id="erp-db-bridge-mount"></div>
-<div class="studio-workspace"><div class="panel-card"><div class="panel-head"><h2>랜딩 구간별 도달률 & 이탈 경고</h2></div><div id="home-funnel-mount"></div></div><div class="panel-card"><div class="panel-head"><h2>4대 업무 요약</h2></div><div id="home-erp-grid" class="landing-3step-grid"></div></div></div>
-</section>
-<section data-menu-panel="guide" hidden><div class="panel-card"><div id="hf-guide-content-mount"></div></div></section>
-<section data-menu-panel="utm" hidden>
+
+<div data-exec-view="landing"><div class="panel-card"><div id="hf-editor-mount"></div></div></div>
+
+<div data-exec-view="utm" hidden>
 <div class="studio-workspace">
-<div class="panel-card"><div class="panel-head"><h2>단축 주소(UTM) & QR 발급</h2></div>
-<div class="form-grid"><label>채널<select id="utm-new-ch"><option value="instagram">인스타 릴스</option><option value="threads">스레드/메타</option><option value="naver">네이버 블로그</option><option value="kakao">카카오 단톡방</option><option value="qr">오프라인 QR</option></select></label><label>캠페인<input type="text" id="utm-new-camp" placeholder="2611_cea_esg12" /></label><div><button class="btn-pri" id="btn-add-utm">+ 발급</button></div></div>
+<div class="panel-card"><div class="panel-head"><h2>단축 주소(UTM) 실DB 영구 발급 & QR</h2></div>
+<div class="form-grid"><label>채널<select id="utm-new-ch"><option value="instagram">인스타 릴스</option><option value="threads">스레드/메타</option><option value="naver">네이버 블로그</option><option value="kakao">카카오 단톡방</option><option value="qr">오프라인 QR</option></select></label><label>캠페인<input type="text" id="utm-new-camp" placeholder="2612_gosutem_skip3" /></label><div style="display:flex;align-items:end"><button class="btn-pri" id="btn-add-utm">+ 실DB 영구 발급</button></div></div>
 <div class="table-wrap"><table><thead><tr><th>채널</th><th>주소</th><th class="num">방문</th><th class="num">신청</th><th class="num">전환</th><th>작업</th></tr></thead><tbody id="utm-table-body"></tbody></table></div></div>
 <div><div class="panel-card"><div class="panel-head"><h2>QR 코드</h2></div><div id="utm-qr-box" class="qr-wrap"></div></div>
 <div class="panel-card"><div class="panel-head"><h2>설문 포기 분석</h2></div><div class="table-wrap"><table><thead><tr><th>문항</th><th>질문·팁</th><th class="num">포기</th><th class="num">비율</th></tr></thead><tbody id="survey-dropoff-body"></tbody></table></div></div></div>
+</div></div>
+
+<div data-exec-view="content" hidden>
+<div class="panel-card"><div class="panel-head"><h2>금지어 자동 정화 원고 작성기</h2></div>
+<div class="form-grid"><label>말투 선택<select id="copy-persona-sel"></select></label><label>하단 고정 안내문<select id="copy-pin-sel"></select></label></div>
+<label class="field-label">초안 입력·수정<textarea id="copy-custom-in" rows="3"></textarea></label><div id="copy-guard-status"></div>
+<label class="field-label">교정 완료 원고<textarea id="copy-result-box" class="code-box" rows="6" readonly></textarea></label>
+<div class="btn-row"><button class="btn-pri" id="btn-copy-clean-text">📋 완성 원고 복사</button></div></div>
+<div class="panel-card"><div id="hf-guide-content-mount"></div></div>
+</div>
+
+<div data-exec-view="shopmy" hidden>
+<div id="shopmy-carousel-mount"></div>
+<div class="panel-card"><div class="panel-head"><h2>카드뉴스 배너 9선 즉시 제작</h2></div>
+<div class="studio-workspace"><div><div id="design-tpl-list" class="tpl-grid"></div>
+<div class="form-grid" style="margin-top:10px"><label>테마<select id="design-theme-sel"><option value="dark-lime">다크 & 라임</option><option value="paper-ink">웜페이퍼 & 먹색</option><option value="ocean-gold">오션블루 & 골드</option></select></label></div>
+<label class="field-label">제목<textarea id="design-headline-in" rows="2"></textarea></label><label class="field-label">설명<input type="text" id="design-subhead-in" /></label>
+<div class="btn-row"><button class="btn-pri" id="btn-dl-design">📥 배너 PNG 저장</button></div></div>
+<div class="canvas-box"><canvas id="cv-design-studio" class="preview-cv" width="1080" height="1350"></canvas></div></div></div>
 </div>
 </section>
-<section data-menu-panel="report" hidden>
-<div class="studio-workspace"><div class="panel-card"><div class="panel-head"><h2>랜딩 도달률 & 이탈 경고</h2></div><div id="report-funnel-bars"></div></div><div class="panel-card"><div class="panel-head"><h2>사업계획서 요약문</h2><button class="btn-pri" id="btn-copy-bp-report">📋 복사</button></div><textarea id="report-bp-summary" class="code-box" rows="16" readonly></textarea></div></div>
+
+<section data-menu-panel="artifacts" hidden><div id="artifacts-hub-mount"></div></section>
+
+<section data-menu-panel="archive" hidden>
+<div class="panel-card"><div class="hf-top-header"><strong>5. 통합 아카이브 — PPT · 실사 이미지 · 프롬프트 · 드라이브 폴더</strong>
+<div class="hf-stepper">
+<button class="hf-step-item active" data-archive-tab="ppt"><span class="hf-step-dot done">1</span><span>PPT·디자인(120+)</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-archive-tab="images"><span class="hf-step-dot">2</span><span>이미지·사진 라이브러리</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-archive-tab="prompts"><span class="hf-step-dot">3</span><span>프롬프트 30종+</span></button><span class="hf-step-line"></span>
+<button class="hf-step-item" data-archive-tab="folders"><span class="hf-step-dot">4</span><span>구글 드라이브 폴더 트리</span></button>
+</div></div></div>
+<div data-archive-view="ppt"><div class="panel-card"><div class="hf-top-header"><h2>PPT 발표자료 & 디자인 허브</h2>
+<div class="chip-row"><input type="text" id="cs-search-in" placeholder="검색…" /><select id="cs-new-src"><option value="baze">Baze PPT</option><option value="local_pptx">로컬 PPTX</option><option value="miricanvas">미리캔버스</option><option value="robomd">로보엠디</option></select><input type="text" id="cs-new-title" placeholder="이름" /><button class="btn-pri" id="btn-cs-add">+ 등록</button></div>
+</div><div id="cs-hub-mount"></div></div></div>
+<div data-archive-view="images" hidden><div id="img-lib-mount"></div></div>
+<div data-archive-view="prompts" hidden><div id="archive-prompts-mount"></div></div>
+<div data-archive-view="folders" hidden><div id="erp-folder-tree-mount"></div></div>
 </section>
-<section data-menu-panel="images" hidden><div id="img-lib-mount"></div></section>
-<section data-menu-panel="folders" hidden><div id="erp-folder-tree-mount"></div></section>
+
+<section data-menu-panel="personas" hidden><div id="persona-lab-mount"></div></section>
 </main>
 </div>
 <div id="st-toast" role="status" aria-live="polite"></div>
 
-<script src="src/boot.js?v=37"></script>
+<script src="src/boot.js?v=40"></script>
 </body>
 </html>
