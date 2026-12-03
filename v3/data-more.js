@@ -21,7 +21,7 @@ STORIES.push(
         id:'pl-g1', name:'바닥 실리콘 논슬립 필라테스 양말 (1~2켤레)', img:'./assets/sleeve.webp', avoid:false, base:18000,
         tip:'맨발이나 일반 면양말은 캐리지 위에서 미끄러져 위험합니다. 발바닥 전체에 실리콘 도트가 촘촘한 기본형이면 충분합니다.',
         offers:[
-          {store:'네이버쇼핑 2켤레 묶음 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 실결제가', price:7900, url:'https://search.shopping.naver.com/search/all?query=%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4+%EB%85%BC%EC%8A%AC%EB%A6%BD+%EC%96%91%EB%A7%90'},
+          {store:'네이버쇼핑 2켤레 묶음 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 최종가', price:7900, url:'https://search.shopping.naver.com/search/all?query=%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4+%EB%85%BC%EC%8A%AC%EB%A6%BD+%EC%96%91%EB%A7%90'},
           {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'논슬립 토삭스 2켤레', price:8900, url:'https://www.coupang.com/np/search?q=%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4+%EB%85%BC%EC%8A%AC%EB%A6%BD+%EC%96%91%EB%A7%90'}
         ]
       },

@@ -10,15 +10,15 @@ const ICONS = {
 };
 
 const HERO_SLIDES = [
-  { k:'ISSUE 01 · SWIMMING ON-RAMP', t:'현직 수영강사(자격 5종)가 첫 달 빼라고 말린 3가지 · 85,000원 절약', img:'./assets/swim-clean-flatlay.webp' },
+  { k:'ISSUE 01 · SWIMMING ON-RAMP', t:'현직 수영 강사의 첫 달 가방 · 안 쓸 세 가지는 덜어내고 정석만 담다', img:'./assets/swim-clean-flatlay.webp' },
   { k:'ISSUE 02 · REAL FLAT-LAY', t:'물먹는오예 · 왕초보 첫 수영 강습 실물 가방과 0원 집 대안', img:'./assets/swim.jpg' },
   { k:'ISSUE 03 · GOLDEN FORMULA', t:'의사·약사·트레이너 기준 교차 검증 · 1잔 862원 혈당·단백질 배합', img:'./assets/garden.jpg' }
 ];
 
 const STORIES = [
   {
-    id:'swim-coach', cat:'수영', tag:'자격 5종 확인 · -8.5만 절약', help:218,
-    title:'첫 수영 강습, 3가지만 빼도 85,000원 아낍니다',
+    id:'swim-coach', cat:'수영', tag:'자격 5종 현직 강사 · 정석 기준', help:218,
+    title:'첫 수영 강습, 안 쓸 세 가지를 덜어내고 남긴 정석 가방',
     who:'김민정 · 덕수초 수영강사 (생체2급·라이프가드 등 5종)',
     badges:['국가공인 자격 확인', '뒷광고 0건', '고수 5인 교차판정'],
     intro:'장바구니만 채운 채 결제를 미루지 마세요. 오리발·미러수경·전용워시 세트를 빼고 실내풀 정석 3종만 남겼습니다.',
@@ -27,7 +27,7 @@ const STORIES = [
     why:'매달 신규반 첫날마다 초급 레인에서 못 쓰는 오리발과 눈 아픈 노패킹 수경을 사 와 반값에 중고로 내놓는 분들을 너무 많이 봤습니다.',
     stuck:'AI 요약은 홍보글만 모아서 보여 주고, 쇼핑몰 묶음 풀세트(14~18만 원)는 첫 달에 안 쓰는 장비까지 한꺼번에 끼워 팝니다.',
     fit:'구민체육센터·사설 수영장 초급반 등록 직후 탭 15개를 열어 두고 고민 중인 입문자께 맞습니다.',
-    baseTotal:148000,
+    baseTotal:158000,
     actions:[
       {id:'sc1', t:'5분 · 등록한 수영장 수모 규정(천 수모 금지 여부) 확인', d:'공공 수영장 대부분은 실리콘 수모만 허용합니다.'},
       {id:'sc2', t:'5분 · 집 서랍 지퍼백·30ml 소분 공병 2개 먼저 챙기기', d:'전용 방수 파우치와 대용량 워시 지출 2.5만 원을 0원으로 줄입니다.'}
@@ -38,7 +38,7 @@ const STORIES = [
         tip:'고수 5명 중 4명 실내 초급 추천. 어두운 실내풀에선 미러 렌즈 대신 시야가 밝은 투명 패킹 수경이 기준입니다.',
         offers:[
           {store:'미개봉 당근·고수템 중고 시세', tag:'미개봉 중고', cls:'used', sub:'택 달린 미사용 보관품 평균', price:9000, url:'https://www.bunjang.co.kr/search/products?q=%ED%8C%A8%ED%82%B9%20%EC%88%98%EA%B2%BD%20%EB%AF%B8%EA%B0%9C%EB%B4%89'},
-          {store:'네이버쇼핑 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 실결제가 기준', price:19500, url:'https://search.shopping.naver.com/search/all?query=%ED%94%BC%EB%8B%89%EC%8A%A4%20%ED%81%B4%EB%A6%AC%EC%96%B4%20%ED%8C%A8%ED%82%B9%20%EC%88%98%EA%B2%BD'},
+          {store:'네이버쇼핑 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 최종가 기준', price:19500, url:'https://search.shopping.naver.com/search/all?query=%ED%94%BC%EB%8B%89%EC%8A%A4%20%ED%81%B4%EB%A6%AC%EC%96%B4%20%ED%8C%A8%ED%82%B9%20%EC%88%98%EA%B2%BD'},
           {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'내일 새벽 도착 · 무료반품', price:20000, url:'https://www.coupang.com/np/search?q=%ED%81%B4%EB%A6%AC%EC%96%B4+%ED%8C%A8%ED%82%B9+%EC%88%98%EA%B2%BD'}
         ]
       },
@@ -90,7 +90,7 @@ const STORIES = [
         tip:'시야각이 넓어 초보부터 중급까지 오래 쓰는 모델. 단, 어두운 실내풀 첫 달이라면 투명·블루 렌즈 쪽이 훨씬 잘 보입니다.',
         offers:[
           {store:'번개장터 미개봉 신품 시세', tag:'미개봉 중고', cls:'used', sub:'선물·중복 구매 미개봉 매물', price:29000, url:'https://www.bunjang.co.kr/search/products?q=%EB%B7%B0%20%EB%B8%94%EB%A0%88%EC%9D%B4%EB%93%9C%EC%A0%9C%EB%A1%9C'},
-          {store:'다나와·네이버 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 실결제가', price:38900, url:'https://search.shopping.naver.com/search/all?query=%EB%B7%B0+%EB%B8%94%EB%A0%88%EC%9D%B4%EB%93%9C%EC%A0%9C%EB%A1%9C'},
+          {store:'다나와·네이버 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 최종가', price:38900, url:'https://search.shopping.naver.com/search/all?query=%EB%B7%B0+%EB%B8%94%EB%A0%88%EC%9D%B4%EB%93%9C%EC%A0%9C%EB%A1%9C'},
           {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'정품 로켓배송', price:41500, url:'https://www.coupang.com/vp/products/5385549648'}
         ]
       },
@@ -132,7 +132,7 @@ const STORIES = [
         tip:'물기를 꽉 짜서 케이스에 넣으면 젖은 수건 냄새가 나지 않습니다.',
         offers:[
           {store:'집 얇은 수건 활용', tag:'0원 집 대안', cls:'', sub:'첫 2주 체험 기간 무료 대체', price:0, url:''},
-          {store:'네이버쇼핑 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 실결제가', price:9900, url:'https://search.shopping.naver.com/search/all?query=%EC%88%98%EC%98%81+%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9B%94'},
+          {store:'네이버쇼핑 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 최종가', price:9900, url:'https://search.shopping.naver.com/search/all?query=%EC%88%98%EC%98%81+%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9B%94'},
           {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'케이스 포함 스포츠 타월', price:11900, url:'https://www.coupang.com/np/search?q=%EC%88%98%EC%98%81+%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9B%94'}
         ]
       },

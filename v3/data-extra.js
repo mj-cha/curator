@@ -20,7 +20,7 @@ STORIES.push(
         id:'rn-g1', name:'아치 서포트 논슬립 러닝 전용 양말', img:'./assets/belt.webp', avoid:false, base:15000,
         tip:'발바닥 물집의 80%는 헐렁한 일반 양말 탓입니다. 피부 접촉 소모품이라 새상품으로 2켤레만 준비하세요.',
         offers:[
-          {store:'네이버쇼핑 2켤레 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 실결제가', price:9800, url:'https://search.shopping.naver.com/search/all?query=%EB%9F%AC%EB%8B%9D+%EC%A0%84%EC%9A%A9+%EC%96%91%EB%A7%90'},
+          {store:'네이버쇼핑 2켤레 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 최종가', price:9800, url:'https://search.shopping.naver.com/search/all?query=%EB%9F%AC%EB%8B%9D+%EC%A0%84%EC%9A%A9+%EC%96%91%EB%A7%90'},
           {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'스포츠 쿠션 러닝삭스', price:11500, url:'https://www.coupang.com/np/search?q=%EB%9F%AC%EB%8B%9D+%EC%96%91%EB%A7%90'}
         ]
       },
@@ -29,7 +29,7 @@ STORIES.push(
         tip:'대회 기념품이나 한 시즌 착용 후 내놓는 상태 좋은 중고 매물이 많아 반값 이하로 구하기 좋습니다.',
         offers:[
           {store:'번개장터·중고 S급 매물 시세', tag:'중고 추천', cls:'used', sub:'한 시즌 미만 착용 방풍 자켓', price:30000, url:'https://www.bunjang.co.kr/search/products?q=%EB%9F%AC%EB%8B%9D%20%EB%B0%94%EB%9E%8C%EB%A7%89%EC%9D%B4'},
-          {store:'네이버쇼핑 이월 신품 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 실결제가', price:59000, url:'https://search.shopping.naver.com/search/all?query=%EB%9F%AC%EB%8B%9D+%EA%B2%BD%EB%9F%89+%EB%B0%94%EB%9E%8C%EB%A7%89%EC%9D%B4'}
+          {store:'네이버쇼핑 이월 신품 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 최종가', price:59000, url:'https://search.shopping.naver.com/search/all?query=%EB%9F%AC%EB%8B%9D+%EA%B2%BD%EB%9F%89+%EB%B0%94%EB%9E%8C%EB%A7%89%EC%9D%B4'}
         ]
       },
       {

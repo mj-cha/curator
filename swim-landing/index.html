@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고수템 수영 입문 가이드 · 고수의 안목으로 첫 달 구매 실패 0건</title>
+  <meta name="description" content="현직 수영 강사와 다년 차 숙련자의 안목으로 첫 달 불필요한 장비 세 가지는 빼고, 체형 토르소 실착 기준과 배송비 포함 최종가·미개봉 중고 시세를 5분 만에 확인하세요.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="top-nav">
+    <div class="nav-in">
+      <a class="brand" href="../v3/">
+        <span class="brand-mark">G</span>
+        <span class="brand-txt">GOSUTEM</span>
+        <span class="brand-sub">수영 첫 달 입문 기준표</span>
+      </a>
+      <div class="nav-actions">
+        <div class="mode-toggle" role="group" aria-label="화면 폭 전환">
+          <button type="button" id="btnPc" class="is-on" onclick="setPreviewMode(false)">PC 화면</button>
+          <button type="button" id="btnMob" onclick="setPreviewMode(true)">모바일 390px</button>
+        </div>
+        <button type="button" class="nav-ghost" onclick="copyGuideLink()">요약 링크 복사</button>
+        <a class="nav-ghost" href="../v3/">전체 8가방</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>현직 강사 자격 해시 확인 · 뒷광고 0건 · 첫 화면 판매 링크 0개</span>
+        </div>
+        <h1>고수의 안목으로 불필요한 세 가지는 빼고,<br>열어 둔 쇼핑 탭 열 개를 5분 만에 닫으세요</h1>
+
+        <div class="sit-bar" role="tablist" aria-label="강습 시간대 및 수영장 조건 선택">
+          <button type="button" class="sit-chip is-on" onclick="selectSituation('indoor', this)">구민체육센터 실내 초급반</button>
+          <button type="button" class="sit-chip" onclick="selectSituation('dawn', this)">평일 새벽 출근반</button>
+          <button type="button" class="sit-chip" onclick="selectSituation('free', this)">주말 자유수영 · 야외풀</button>
+        </div>
+
+        <div class="sit-box" aria-live="polite">
+          <div class="sit-badge" id="sitBadge">공공 25m 실내풀 · 실리콘 수모 규정</div>
+          <p class="sit-desc" id="sitDesc">구민체육센터 실내 25m 초급반 기준, 첫 달에 반입이 제한되거나 시야를 가리는 장비 세 가지부터 걷어냈습니다. 이 첫 화면에는 외부 판매 링크가 단 하나도 없습니다.</p>
+          <p class="sit-tip" id="sitTip">첫날 준비물 핵심: 천 수모 반입 금지 센터가 많으니 단색 실리콘 수모와 밝은 투명 패킹 수경만 먼저 챙기세요.</p>
+        </div>
+
+        <div class="hero-kpis">
+          <div>
+            <strong class="kpi-val">구매 실패 0건</strong>
+            <span class="kpi-sub num">시행착오 원천 차단 (건당 평균 3.1만 원 절약)</span>
+          </div>
+          <div>
+            <strong class="kpi-val num">145분 → 7분</strong>
+            <span class="kpi-sub">외부 재검색 80% 차단 · 원스톱 결정</span>
+          </div>
+          <div>
+            <strong class="kpi-val num">0개</strong>
+            <span class="kpi-sub">첫 화면 외부 쇼핑몰·제휴 링크 수</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <img src="../v3/assets/swim-clean-flatlay.webp" alt="현직 수영 강사의 첫 달 정석 수영 가방 실물 구성">
+        <div class="hero-meta">
+          <div class="mentor-row">
+            <span class="mentor-name">김민정 · 덕수초 현직 수영강사 + 숙련자 4인</span>
+            <span class="hash-pill">생체2급·수상안전 등 5종 해시확인</span>
+          </div>
+          <p class="mentor-quote">"매달 신규반 첫날마다 초급 레인에서 못 쓰는 오리발과 어두운 노패킹 수경을 사 와 서랍에 넣어 두는 분들을 봅니다. 첫 달은 딱 네 가지만 챙기면 충분합니다."</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="stepAvoid">
+    <div class="sec-head">
+      <div>
+        <div class="step-kicker">STEP 01 · 먼저 덜어내는 고수의 안목</div>
+        <h2>초급 첫 달, 장바구니에서 먼저 빼야 할 세 가지</h2>
+        <p>쇼핑몰 묶음 풀세트(평균 <span class="num">158,000원</span>)에서 불필요한 끼워팔기만 덜어내도 첫 달 실패가 사라집니다.</p>
+      </div>
+      <span class="zero-link-pill">외부 판매 링크 0개 · 순수 판단 구간</span>
+    </div>
+    <div class="avoid-list" id="avoidContainer"></div>
+  </section>
+
+  <section class="sec sec-alt" id="stepFit">
+    <div class="sec-head">
+      <div>
+        <div class="step-kicker">STEP 02 · 고수 5인 교차 판정 &amp; 체형 실착 기준</div>
+        <h2>사람마다 말이 달랐던 기준과 토르소 호수를 한 번에 맞춥니다</h2>
+        <p>입문자 이탈 1위 원인이었던 실내 연습복 체형 사이즈와 센터 반입 규정을 실측 데이터로 정리했습니다.</p>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="panel">
+        <h3>고수 5인 찬반 분포 · 반익명 실사용 근거</h3>
+        <p class="panel-sub">자격증·경력 원본은 확인 직후 즉시 파기하고 검증 해시값과 숙련 연차만 남겼습니다.</p>
+        <div class="issue-tabs">
+          <button type="button" class="itab is-on" onclick="switchCrossIssue('goggles', this)">수경 렌즈 (4:1)</button>
+          <button type="button" class="itab" onclick="switchCrossIssue('cap', this)">수모 규정 (4:1)</button>
+          <button type="button" class="itab" onclick="switchCrossIssue('suit', this)">연습복 원단 (5:0)</button>
+        </div>
+        <div id="crossIssueBody"></div>
+      </div>
+
+      <div class="panel">
+        <h3>10초 체형 · 토르소 둘레 실착 호수 판정기</h3>
+        <p class="panel-sub">내염소 탄탄이 연습복은 신축성이 적어 어깨~가랑이(토르소) 기준으로 골라야 실패하지 않습니다.</p>
+        <div class="fit-form">
+          <div class="fit-field">
+            <label for="fitGender">성별 기준</label>
+            <select id="fitGender" onchange="calcSwimFit()">
+              <option value="f">여성 실내 원피스</option>
+              <option value="m">남성 실내 4부·숏사각</option>
+            </select>
+          </div>
+          <div class="fit-field">
+            <label for="fitHeight">신장 (cm)</label>
+            <input id="fitHeight" type="number" min="145" max="195" value="163" oninput="calcSwimFit()">
+          </div>
+          <div class="fit-field">
+            <label for="fitWeight">체중 (kg)</label>
+            <input id="fitWeight" type="number" min="40" max="110" value="54" oninput="calcSwimFit()">
+          </div>
+        </div>
+        <div class="fit-result" id="fitOutput" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stepGear">
+    <div class="sec-head">
+      <div>
+        <div class="step-kicker">STEP 03 · 끝내 살아남은 필수 정석 4종</div>
+        <h2>내 서랍 상황에 맞춰 골라 담고, 원할 때만 가격 비교창을 여세요</h2>
+        <p>집에 있는 물건은 0원으로 빼고, 신품 최저가와 미개봉 중고 시세를 투명하게 비교합니다.</p>
+      </div>
+    </div>
+
+    <div class="preset-bar">
+      <button type="button" class="preset-btn is-on" id="presetNew" onclick="applyPreset('new')">신품 정석 조합 (70,500원 · -87,500원 절약)</button>
+      <button type="button" class="preset-btn" id="presetMix" onclick="applyPreset('mix')">미개봉 중고 · 집 대안 혼합 (53,000원 · -105,000원 절약)</button>
+    </div>
+
+    <div class="gear-grid" id="gearContainer"></div>
+  </section>
+
+  <section class="sec sec-alt" id="stepValue">
+    <div class="sec-head">
+      <div>
+        <div class="step-kicker">STEP 04 · 지출 가치 재배치 공식</div>
+        <h2>헛돈을 막아 남긴 여력을 진짜 배움과 정석 장비로 옮깁니다</h2>
+        <p>무조건 싼 것을 찾는 할인이 아니라, 실패 비용을 걷어내 첫 달 완주 확률을 높이는 가치 설계입니다.</p>
+      </div>
+    </div>
+
+    <div class="realloc-flow">
+      <div class="r-node">
+        <div class="r-step">01 · 시행착오 원천 차단</div>
+        <div class="r-title">고수의 안목 · 구매 실패 0건</div>
+        <div class="r-figure num">-87,500원 절약</div>
+        <p class="r-desc">관행 풀세트(<span class="num">158,000원</span>) 중 초급반 반입 제한 오리발·어두운 미러수경·전용워시 본통 거품을 먼저 덜어냅니다.</p>
+      </div>
+      <div class="r-arrow" aria-hidden="true">→</div>
+      <div class="r-node highlight">
+        <div class="r-step">02 · 체형 맞춤 정석 확보</div>
+        <div class="r-title">내 체형 필수 장비 4종 이동</div>
+        <div class="r-figure num" id="reallocEquipNum">70,500원</div>
+        <p class="r-desc">투명 패킹 수경·폴리 100% 탄탄이·실리콘 수모·물빠짐 망만 남겨 추가 재구매 없는 첫 달 가방을 완성합니다.</p>
+      </div>
+      <div class="r-arrow" aria-hidden="true">→</div>
+      <div class="r-node">
+        <div class="r-step">03 · 아낀 여력의 가치 전환</div>
+        <div class="r-title">동네 스튜디오 원데이 영법 교정</div>
+        <div class="r-figure num">29,000원 (선택)</div>
+        <p class="r-desc">장비에서 아낀 여력으로 평일 낮·주말 유휴 레인 소규모 호흡·발차기 1회 클리닉을 경험해 중도 포기를 막습니다.</p>
+      </div>
+    </div>
+
+    <div class="ad-box" aria-label="추천 순위와 분리된 하단 광고 안내 구역">
+      <div>
+        <span class="ad-tag">[광고 · 추천 순위 무관]</span>
+        <strong style="font-size:13px;">내 동네 평일 낮·주말 1:4 초급 영법 클리닉 빈자리 알림 (시범 운영 준비 중)</strong>
+        <div style="font-size:12px; color:#64748B; margin-top:3px;">고수템의 본문 장비 판정에는 유료 광고가 절대 개입하지 않으며, 제휴 프로그램은 하단 독립 구역으로만 분리 운영됩니다.</div>
+      </div>
+      <button type="button" class="nav-ghost" onclick="openSaveModal('영법 클리닉 오픈 알림 및 내 체크리스트 보관')">오픈 알림 신청</button>
+    </div>
+  </section>
+
+  <footer style="max-width:1180px; margin:0 auto; padding:24px; font-size:12px; color:#64748B; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+    <div><strong style="color:#111110;">GOSUTEM (고수템)</strong> · 대표자 차명진 · 현직 고수 어워드 정기 검증 아카이브</div>
+    <div>공정 표시 원칙: 본문 제휴 링크 0개 · 가격 비교 시트 최상단 대가성 고지 및 수수료 가중치 0% 최저가순 정렬 준수</div>
+  </footer>
+</div>
+
+<div class="sticky-bar">
+  <div class="sticky-in">
+    <div>
+      <div class="sum-main num" id="stickyTotalTxt">내 첫 달 정석 조합 70,500원</div>
+      <div class="sum-save num" id="stickySaveTxt">구매 실패 0건 · 관행 풀세트 대비 -87,500원 (-55.4%) 절약</div>
+    </div>
+    <div class="sticky-btns">
+      <a class="btn-outline-w" href="../v3/">전체 취미 가방</a>
+      <button type="button" class="btn-primary" onclick="openSaveModal('내 수영 첫 달 맞춤 준비물표 보관')">체크리스트 1초 저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="priceBackdrop" onclick="if(event.target===this)closePriceSheet()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="ftc-notice">
+      [공정위 표준 고지] 아래 구매처 중 <b>[제휴]</b> 표기 경로 이용 시 고수템이 일정액의 수수료를 제공받을 수 있습니다. 단, 노출 순서는 수수료 가중치 0% 원칙에 따라 <b>배송비 포함 최종가·미개봉 중고 시세 낮은 순</b>으로 공정하게 정렬됩니다.
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="sheetTitle" style="margin:0; font-size:17px; font-weight:800;">배송비 포함 최종가 비교</h3>
+      <button type="button" class="nav-ghost" onclick="closePriceSheet()">닫기</button>
+    </div>
+    <div id="sheetOffers"></div>
+  </div>
+</div>
+
+<div class="backdrop" id="saveBackdrop" onclick="if(event.target===this)closeSaveModal()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle" style="max-width:440px; border-radius:20px; margin:auto;">
+    <div style="font-size:11.5px; font-weight:800; color:#0F4C81; margin-bottom:4px;">무가입 열람 완료 · 저장할 때만 1초 연결</div>
+    <h3 id="saveModalTitle" style="margin:0 0 8px; font-size:18px; font-weight:800;">내 수영 첫 달 준비물표를 보관할까요?</h3>
+    <p style="margin:0 0 14px; font-size:13px; color:#475569; line-height:1.55;">고수템은 첫 화면에서 회원가입을 강요하지 않습니다. 고른 체형 호수와 체크리스트를 수영장 가기 전 다시 열어 보고 싶을 때만 보관하세요.</p>
+    <button type="button" class="btn-primary" style="width:100%; background:#111110; color:#fff; padding:12px;" onclick="confirmLocalSave()">이 기기에 내 준비물표 즉시 저장하기</button>
+    <button type="button" class="nav-ghost" style="width:100%; margin-top:8px;" onclick="closeSaveModal()">계속 둘러보기</button>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg">복사되었습니다.</div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
