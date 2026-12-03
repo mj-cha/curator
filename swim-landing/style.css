@@ -16,6 +16,7 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
 
+.shell{width:100%;max-width:100%;overflow-x:clip}
 body.mob-preview{background:#E3E3DD;display:flex;justify-content:center;padding:20px 10px 100px}
 body.mob-preview .shell{
   width:390px;max-width:100%;background:var(--surface);
@@ -160,16 +161,22 @@ body.mob-preview .shell{
 .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.is-show{opacity:1}
 
-body.mob-preview .hero-in,body.mob-preview .avoid-list,body.mob-preview .split-2,body.mob-preview .gear-grid,body.mob-preview .realloc-flow{grid-template-columns:1fr}
+body.mob-preview .hero-in,body.mob-preview .avoid-list,body.mob-preview .split-2,body.mob-preview .gear-grid,body.mob-preview .realloc-flow{grid-template-columns:minmax(0,1fr)}
+body.mob-preview .pc-br{display:none}
 body.mob-preview .r-arrow{transform:rotate(90deg);height:22px}
-body.mob-preview .hero h1{font-size:24px}
+body.mob-preview .hero h1{font-size:22px;line-height:1.34}
+body.mob-preview .hero-kpis{grid-template-columns:minmax(0,1fr);gap:10px}
+body.mob-preview .fit-form{grid-template-columns:minmax(0,1fr)}
 body.mob-preview .brand-sub{display:none}
 body.mob-preview .nav-in,body.mob-preview .hero-in,body.mob-preview .sec{padding-left:16px;padding-right:16px}
 
 @media (max-width:860px){
-  .hero-in,.avoid-list,.split-2,.gear-grid,.realloc-flow{grid-template-columns:1fr}
+  .hero-in,.avoid-list,.split-2,.gear-grid,.realloc-flow{grid-template-columns:minmax(0,1fr)}
+  .pc-br{display:none}
   .r-arrow{transform:rotate(90deg);height:22px}
-  .hero h1{font-size:25px}
+  .hero h1{font-size:22.5px;line-height:1.34}
+  .hero-kpis{grid-template-columns:minmax(0,1fr);gap:10px}
+  .fit-form{grid-template-columns:minmax(0,1fr)}
   .brand-sub,.mode-toggle{display:none}
   .nav-in,.hero-in,.sec,.sticky-in{padding-left:16px;padding-right:16px}
 }
