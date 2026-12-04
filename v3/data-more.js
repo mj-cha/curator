@@ -1,109 +1,85 @@
-/* 고수템 3.0 에디토리얼 데이터 Part 2 (황금배합 식단 · 새벽 수영 출근반 · 러닝 부상 방지 · 홈카페/살림 4선) */
+/* 고수템 3.0 에디토리얼 데이터 Part 2 (이프랑 목욕바구니 · 오퐁 주4회 효율파 · 100% 실제 실물 사진) */
 STORIES.push(
   {
-    id:'pilates-yuna', cat:'필라테스', tag:'마스터 강사 · 2차 확장 시드', help:127,
-    title:'기구 필라테스 첫 달, 레깅스 풀세트부터 사지 마세요',
-    who:'이유나 · 머슬케어필라테스 마스터 강사 (CES·PPES)',
-    badges:['마스터 강사 자문', '체형·논슬립 기준'],
-    intro:'리포머·체어 위에서 발이 미끄러지지 않는 논슬립 토삭스 1켤레면 첫 수업 준비는 끝납니다.',
-    photo:'./assets/bali.webp',
-    lookbook:['./assets/sleeve.webp','./assets/towel.webp','./assets/bottle.webp','./assets/mirror.webp'],
-    why:'복부·흉곽 호흡을 배우는 첫 달에 과한 보정 압박 레깅스를 입으면 오히려 갈비뼈 움직임을 방해합니다.',
-    stuck:'인스타 운동복 광고 때문에 15만 원어치 상·하의 세트를 먼저 사야만 스튜디오에 갈 수 있을 것처럼 느낍니다.',
-    fit:'체형 교정·코어 강화를 위해 소형 기구 필라테스 원데이·1개월 입문을 앞둔 분께 맞습니다.',
-    baseTotal:156000,
+    id:'dawn-swim', cat:'직장인 경량', tag:'주 3회 직장인 · 목욕바구니', help:186,
+    title:'모든 수영인의 가방은 결국 목욕 바구니로 간다',
+    who:'이프랑 × 물먹는오예 · 주 3회 직장인 강습',
+    badges:['유튜브 원문 확인', '실물 8종 합본', '짐 무게 -60%'],
+    intro:'블럭마트 목욕바구니(5,100원)와 다이소 꿀통(1,000원), 스완스 발키리 패킹 수경, 센티 싱글백으로 정리한 직장인 정석 가방입니다.',
+    photo:'./assets/bag-ifrang-swim.webp',
+    lookbook:['./assets/seed/ifrang-swim/58.webp','./assets/seed/ifrang-swim/72.webp','./assets/seed/ifrang-swim/61.webp','./assets/seed/ifrang-swim/69.webp'],
+    why:'새벽·퇴근 수영을 포기하게 만드는 건 체력이 아니라 젖은 수건 무게와 15분 안에 끝내야 하는 샤워 동선입니다.',
+    stuck:'비싼 방수 백팩과 소분 공병 세트를 따로 챙기면 사물함 정리하다 지각하고 물도 안 빠집니다.',
+    fit:'출근 전 오전 6시~7시 또는 퇴근 직후 주 3회 강습을 다니는 직장인 입문자께 맞습니다.',
+    baseTotal:158000,
     actions:[
-      {id:'pl1', t:'5분 · 지퍼·단추 없는 집 티셔츠와 신축성 바지 1벌 확인', d:'기구 시트 찢김을 막기 위해 금속 지퍼 없는 옷이면 첫 수업 충분합니다.'},
-      {id:'pl2', t:'5분 · 평일 낮 빈 시간대 원데이 체형 진단반 먼저 체험하기', d:'정기권 결제 전 강사 호흡 티칭 스타일이 나와 맞는지 1회 확인하세요.'}
+      {id:'dw1', t:'3분 · 다이소 꿀통 2개입(1,000원)에 집 샴푸·바디워시 덜기', d:'비싼 소분 공병 세트 없이 개당 500원으로 샤워 파우치를 끝냅니다.'},
+      {id:'dw2', t:'3분 · 수모 안쪽과 이마 유분을 폼클렌징으로 닦기', d:'이프랑 실전 팁: 강습 중 실리콘 수모가 위로 말려 올라가는 현상을 줄여 줍니다.'}
     ],
     gears:[
       {
-        id:'pl-g1', name:'바닥 실리콘 논슬립 필라테스 양말 (1~2켤레)', img:'./assets/sleeve.webp', avoid:false, base:18000,
-        tip:'맨발이나 일반 면양말은 캐리지 위에서 미끄러져 위험합니다. 발바닥 전체에 실리콘 도트가 촘촘한 기본형이면 충분합니다.',
+        id:'dw-g1', name:'블럭마트 가성비 목욕바구니 & 다이소 꿀통 2개입', img:'./assets/seed/ifrang-swim/58.webp', avoid:false, base:29000,
+        tip:'물구멍이 크고 손잡이가 말랑해 팔에 끼고 샤워하기 편합니다(5,100원). 공병은 다이소 꿀통(1,000원)이면 충분합니다.',
         offers:[
-          {store:'네이버쇼핑 2켤레 묶음 (비제휴)', tag:'비제휴 최저', cls:'', sub:'배송비 포함 최종가', price:7900, url:'https://search.shopping.naver.com/search/all?query=%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4+%EB%85%BC%EC%8A%AC%EB%A6%BD+%EC%96%91%EB%A7%90'},
-          {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'논슬립 토삭스 2켤레', price:8900, url:'https://www.coupang.com/np/search?q=%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4+%EB%85%BC%EC%8A%AC%EB%A6%BD+%EC%96%91%EB%A7%90'}
+          {store:'다이소 꿀통 소분용기 2개입 (다이소몰)', tag:'이프랑 1천원 픽', cls:'used', sub:'개당 500원 소분 공병', price:1000, url:'https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=96286'},
+          {store:'블럭마트 목욕바구니 (다나와 비제휴)', tag:'Best 3', cls:'', sub:'물 잘 빠지는 샤워 바구니', price:5100, url:'https://search.danawa.com/dsearch.php?query=%EB%B8%94%EB%9F%AD%EB%A7%88%ED%8A%B8+%EB%AA%A9%EC%9A%95%EB%B0%94%EA%B5%AC%EB%8B%88'}
         ]
       },
       {
-        id:'pl-g2', name:'강압박 보정 레깅스 3벌 패키지 & 개인 폼롤러 선구매', img:'./assets/belt.webp', avoid:true, base:119000,
-        tip:'첫 달엔 호흡이 편한 기본 핏 1벌로 시작하고, 폼롤러는 센터 비치용으로 충분합니다.',
+        id:'dw-g2', name:'스완스 발키리 패킹 수경 & 헤이엄 실리콘 수모', img:'./assets/seed/ifrang-swim/72.webp', avoid:false, base:54900,
+        tip:'고무 패킹이 밀착해 스타트할 때도 안 벗겨져 2년 넘게 쓴 수경(33,900원)과 덜 조이는 헤이엄 수모(14,000원)입니다.',
         offers:[
-          {store:'첫 달 세트 구매 보류 (센터 기구·소도구 이용)', tag:'0원 보류', cls:'', sub:'4회 출석 후 추가 구매 결정', price:0, url:''}
+          {store:'헤이엄 실리콘 수모 (공식몰 비제휴)', tag:'주3회 정착', cls:'', sub:'얇고 부드러운 실리콘', price:14000, url:'https://hey-um.com/products/sh-sksk'},
+          {store:'스완스 발키리 패킹 수경 (다나와 비제휴)', tag:'2년 정착', cls:'', sub:'스타트 물샘 방지 패킹형', price:33900, url:'https://search.danawa.com/dsearch.php?query=%EC%8A%A4%EC%99%84%EC%8A%A4+%EB%B0%9C%ED%82%A4%EB%A6%AC+%EC%88%98%EA%B2%BD'}
+        ]
+      },
+      {
+        id:'dw-g3', name:'DMC 엘리트맥스 숏핀 (입문 초기 구매 보류)', img:'./assets/seed/ifrang-swim/62.webp', avoid:true, base:109000,
+        tip:'발목 힘이 생기고 오리발 데이 반입 공지가 뜬 8주 차 이후에 발 치수 맞춰 사세요 (초급 첫 달 0원 보류).',
+        offers:[
+          {store:'첫 두 달 구매 보류 · 강사 공지 후 구매', tag:'0원 보류', cls:'', sub:'10.9만 원 초기 과소비 차단', price:0, url:''}
         ]
       }
     ]
   },
   {
-    id:'golden-shake', cat:'살림·식단', tag:'1잔 862원 · 72% 절약', help:312,
-    title:'편의점 단백질 음료 대신, 1잔 862원 혈당·단백질 황금배합',
-    who:'의사·약사·트레이너 4대 기준 교차 검증 가방',
-    badges:['성분표 실측', '월 7.9만 절약', '단위당 단가 검증'],
-    intro:'시판 음료(월 10.5만 원)나 전용 쉐이크(1잔 3,070원) 대신 무첨가 분리완두단백과 식이섬유를 배합해 당류 0g·단백질 24g을 완성했습니다.',
-    photo:'./assets/garden.jpg',
-    lookbook:['./assets/can.webp','./assets/bottle.webp','./assets/digest.webp','./assets/candy.webp'],
-    why:'일반 단백질 파우더만 마시면 식이섬유가 0~1g뿐이라 포만감과 식전 혈당 방어 효과가 반감되고, 시판 전용 파우치는 1회 단가가 3배 비쌉니다.',
-    stuck:'광고 쉐이크마다 저당을 내세우지만 실제로는 말토덱스트린이나 비싼 소분 포장비가 절반 이상을 차지합니다.',
-    fit:'아침 공복·운동 전후 부담 없는 속 편한 식물성 단백질 루틴을 월 2.5만 원대로 정착시킬 분께 맞습니다.',
-    baseTotal:105000,
+    id:'opong-swim', cat:'효율·바구니', tag:'주 4회 효율파 · 샤워 1분컷', help:148,
+    title:'들어가자마자 걸고 빼면 끝, 주 4회 퇴근 효율파 가방',
+    who:'오퐁 × 물먹는오예 · 주 4회 퇴근 수영',
+    badges:['유튜브 원문 확인', '실물 8종 합본', '케이스 0원 팁'],
+    intro:'루프루프 보글 메쉬백·아레나 코브라 울트라·이케아 렌사레 조합으로 샤워실 동선을 1분으로 줄인 실전 가방입니다.',
+    photo:'./assets/bag-opong-swim.webp',
+    lookbook:['./assets/seed/opong-swim/95.webp','./assets/seed/opong-swim/92.webp','./assets/seed/opong-swim/99.webp','./assets/seed/opong-swim/89.webp'],
+    why:'논패킹 수경은 강습 스타트 때 물이 새서 결국 고무 패킹형으로 돌아왔고, 수경 케이스는 매번 여닫기 귀찮아 수모에 말아 보관합니다.',
+    stuck:'소분 공병에 매번 채워 넣는 것도 귀찮고, 흐물거리는 메쉬백은 선반에서 자꾸 쓰러집니다.',
+    fit:'대중교통으로 퇴근 후 주 3~4회 빠르게 씻고 나오고 싶은 효율 중시 직장인께 맞습니다.',
+    baseTotal:164000,
     actions:[
-      {id:'gs1', t:'3분 · 집에 있는 텀블러에 물 250ml 먼저 넣고 가루 타기', d:'전용 전동 쉐이커 없이도 물 먼저 넣으면 뭉침 없이 잘 풀립니다.'}
+      {id:'op1', t:'1분 · 수경 하드케이스 대신 마른 실리콘 수모에 돌돌 말기', d:'수경 케이스(1.5만 원) 지출과 파우치 부피를 동시에 없앱니다.'},
+      {id:'op2', t:'1분 · 수모에 물 받아 중성세제 몇 방울로 수영복 1분 헹구기', d:'샤워하는 동안 락스 물을 빼 탄탄이 수명을 2배 늘립니다.'}
     ],
     gears:[
       {
-        id:'gs-g1', name:'무첨가 분리완두단백 대용량 원물 파우더', img:'./assets/can.webp', avoid:false, base:38000,
-        tip:'유당 0g·당류 0g 기준. 1회 30g당 단백질 24g을 약 620원 단가로 채워 줍니다.',
+        id:'op-g1', name:'루프루프 보글 메쉬백 & 이케아 렌사레 2.5L', img:'./assets/seed/opong-swim/95.webp', avoid:false, base:22500,
+        tip:'샤워장에 들어가자마자 걸 수도 있고 선반에 세워도 잘 서는 메쉬백(19,000원)과 젖은 옷용 이케아 렌사레(3,330원)입니다.',
         offers:[
-          {store:'다나와·직구 최저가 비교 (비제휴)', tag:'비제휴 최저', cls:'', sub:'나우푸드 피 프로틴 무맛 907g 기준', price:21500, url:'https://search.shopping.naver.com/search/all?query=%EB%82%98%EC%9A%B0%ED%91%B8%EB%93%9C+%ED%94%BC%ED%94%84%EB%A1%9C%ED%8B%B4'},
-          {store:'쿠팡 로켓직구', tag:'[제휴]', cls:'aff', sub:'빠른 직구 배송', price:22900, url:'https://www.coupang.com/np/search?q=%EB%82%98%EC%9A%B0%ED%91%B8%EB%93%9C+%ED%94%BC%ED%94%84%EB%A1%9C%ED%8B%B4'}
+          {store:'이케아 렌사레 2.5L (다나와 비제휴)', tag:'물샘 차단', cls:'used', sub:'젖은 수영복 방수백 기본', price:3330, url:'https://prod.danawa.com/info/?pcode=112251809'},
+          {store:'루프루프 보글 메쉬백 블랙 (공식몰)', tag:'오퐁 픽', cls:'', sub:'탄탄하게 서는 샤워 메쉬백', price:19000, url:'https://looploop.co.kr/product/LP5BGBMBK'}
         ]
       },
       {
-        id:'gs-g2', name:'난소화성 말토덱스트린 / 차전자피 식이섬유', img:'./assets/digest.webp', avoid:false, base:22000,
-        tip:'1회 5g 이상 식이섬유 보강용(1회 약 240원). 단백질 단독 섭취의 부족한 식이섬유를 정확히 메웁니다.',
+        id:'op-g2', name:'아레나 코브라 울트라 패킹 수경', img:'./assets/seed/opong-swim/92.webp', avoid:false, base:67500,
+        tip:'논패킹에서 스타트 물샘을 겪고 정착한 패킹형 모델. 초급 입문자는 절반 가격인 스완스 발키리(33,900원)로 시작해도 충분합니다.',
         offers:[
-          {store:'네이버쇼핑 1kg 벌크 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'100g당 단가 최저 순 정렬', price:13900, url:'https://search.shopping.naver.com/search/all?query=%EB%82%9C%EC%86%8C%ED%99%94%EC%84%B1+%EB%A7%90%ED%86%A0%EB%8D%B1%EC%8A%A4%ED%8A%B8%EB%A6%B0'},
-          {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'무첨가 식이섬유 파우더', price:14800, url:'https://www.coupang.com/np/search?q=%EC%B0%A8%EC%A0%84%EC%9E%90%ED%94%BC+%EA%B0%80%EB%A3%A8'}
+          {store:'스완스 발키리 패킹 (가성비 대안)', tag:'입문 정석', cls:'used', sub:'동급 패킹 밀착 절반 가격', price:33900, url:'https://search.danawa.com/dsearch.php?query=%EC%8A%A4%EC%99%84%EC%8A%A4+%EB%B0%9C%ED%82%A4%EB%A6%AC+%EC%88%98%EA%B2%BD'},
+          {store:'아레나 코브라 울트라 (다나와 비제휴)', tag:'오퐁·초록 픽', cls:'', sub:'넓은 시야 · 고무 패킹', price:65780, url:'https://prod.danawa.com/info/?pcode=112261843'}
         ]
       },
       {
-        id:'gs-g3', name:'1포 3,500원대 인스타 광고 다이어트 소분 쉐이크 박스', img:'./assets/candy.webp', avoid:true, base:49000,
-        tip:'원물 대비 1회 단가가 3.5배 이상 높고 당알코올 함량이 높은 경우가 많아 정기 구매 비추천입니다.',
+        id:'op-g3', name:'수경 전용 하드케이스 (첫 달 구매 생략)', img:'./assets/seed/opong-swim/89.webp', avoid:true, base:15000,
+        tip:'마음이 급한 강습 전후엔 하드케이스에 넣기 번거롭습니다. 마른 실리콘 수모 안쪽에 말아 넣으면 렌즈 스크래치를 0원으로 막습니다.',
         offers:[
-          {store:'고가 소분 박스 구매 제외 (원물 배합으로 대체)', tag:'0원 제외', cls:'', sub:'월 7.9만 원 반복 지출 절약', price:0, url:''}
-        ]
-      }
-    ]
-  },
-  {
-    id:'dawn-swim', cat:'수영', tag:'새벽 출근반 · 15분 샤워컷', help:116,
-    title:'6시 수영 끝나고 7시 40분 출근, 직장인 초경량 그물백',
-    who:'이프랑 · 새벽반 직장인 수영 시드 요약',
-    badges:['새벽 출근 동선 최적화', '짐 무게 -60%'],
-    intro:'노트북 백팩을 메고 출근해야 하는 새벽반 직장인이 파우치 5개를 2개로 줄인 44,000원 실전 구성입니다.',
-    photo:'./assets/uni-clean.webp',
-    lookbook:['./assets/pouch.webp','./assets/hairoil.webp','./assets/towel.webp','./assets/cap.webp'],
-    why:'새벽 수영을 포기하게 만드는 건 체력이 아니라 젖은 수건 무게와 15분 안에 끝내야 하는 샤워 시간입니다.',
-    stuck:'올인원 워시 대신 샴푸·트리트먼트·바디워시·클렌징폼을 따로 챙기면 사물함 정리하다 지각합니다.',
-    fit:'출근 전 오전 6시~7시 강습을 등록한 직장인 입문자께 맞습니다.',
-    baseTotal:98000,
-    actions:[
-      {id:'dw1', t:'5분 · 전날 밤 현관 앞에 수영 메쉬백 미리 걸어 두기', d:'새벽 5시 30분 기상 직후 고민 시간을 0초로 줄여 출석률을 지켜 줍니다.'}
-    ],
-    gears:[
-      {
-        id:'dw-g1', name:'염소 제거 올인원 스윔 워시 (머리~몸 1개 통합)', img:'./assets/bottle.webp', avoid:false, base:24000,
-        tip:'샴푸와 바디워시를 하나로 합쳐 샤워 시간을 5분 단축하고 살결 락스 냄새를 잡아 줍니다.',
-        offers:[
-          {store:'네이버쇼핑 최저가 (비제휴)', tag:'비제휴 최저', cls:'', sub:'약산성 스윔 올인원 워시 배송비 포함', price:15900, url:'https://search.shopping.naver.com/search/all?query=%EC%88%98%EC%98%81+%EC%98%AC%EC%9D%B8%EC%9B%90+%EC%9B%8C%EC%8B%9C'},
-          {store:'쿠팡 로켓배송', tag:'[제휴]', cls:'aff', sub:'휴대용 튜브 타입', price:16800, url:'https://www.coupang.com/np/search?q=%EC%88%98%EC%98%81+%EC%98%AC%EC%9D%B8%EC%9B%90+%EC%9B%8C%EC%8B%9C'}
-        ]
-      },
-      {
-        id:'dw-g2', name:'5분 방치형 단지형 대용량 헤어팩', img:'./assets/hairoil.webp', avoid:true, base:26000,
-        tip:'공공 샤워실 새벽반에선 5분 방치할 시간이 없습니다. 씻고 나와 바르는 노워시 오일 소량이 훨씬 빠릅니다.',
-        offers:[
-          {store:'단지형 헤어팩 제외 (집 보유 에센스 활용)', tag:'0원 제외', cls:'', sub:'샤워 시간 5분 단축', price:0, url:''}
+          {store:'실리콘 수모에 말아 보관 (0원 대안)', tag:'0원 해결', cls:'', sub:'파우치 부피 + 1.5만 절약', price:0, url:''}
         ]
       }
     ]

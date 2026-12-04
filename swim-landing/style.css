@@ -125,19 +125,7 @@ body.mob-preview .shell{
 .sheet-open-btn{border:1px solid var(--ocean);background:var(--ocean-soft);color:var(--ocean);padding:7px 11px;border-radius:8px;font-size:12px;font-weight:800}
 .sheet-open-btn:hover{background:var(--ocean);color:#fff}
 
-/* STEP 4: 지출 가치 재배치 공식 도식 */
-.realloc-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;gap:10px;align-items:stretch}
-.r-node{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
-.r-node.highlight{border:2px solid var(--ocean);background:var(--ocean-soft)}
-.r-step{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px}
-.r-title{font-size:16px;font-weight:800;margin-bottom:6px}
-.r-figure{font-size:20px;font-weight:900;color:var(--ink);margin-bottom:6px}
-.r-node.highlight .r-figure{color:var(--ocean)}
-.r-desc{margin:0;font-size:12.5px;color:var(--sub);line-height:1.5}
-.r-arrow{display:grid;place-items:center;font-size:18px;font-weight:900;color:var(--ocean)}
-
-.ad-box{margin-top:18px;padding:14px 16px;border-radius:12px;border:1px dashed #CBD5E1;background:#F8FAFC;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.ad-tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;background:#E2E8F0;color:#334155;margin-right:6px}
+/* STEP 4: 30초 설문(구 리얼로케이션 스타일 정리로 15KB 상한 준수) */
 
 /* 하단 고정 요약 바 & 슬라이드 시트 */
 .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(17,19,21,.96);color:#fff;backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.14)}
@@ -180,3 +168,19 @@ body.mob-preview .nav-in,body.mob-preview .hero-in,body.mob-preview .sec{padding
   .brand-sub,.mode-toggle{display:none}
   .nav-in,.hero-in,.sec,.sticky-in{padding-left:16px;padding-right:16px}
 }
+
+/* v2.0 유튜버 5인 실물 합본 전환 탭 & 30초 3문항 설문 블록 */
+.board-tabs { display: flex; gap: 6px; padding: 10px 12px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; overflow-x: auto; }
+.btab { flex: 0 0 auto; border: 1px solid #CBD5E1; background: #fff; color: #334155; border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.btab.is-on { background: #0F4C81; border-color: #0F4C81; color: #fff; }
+.survey-inline { max-width: 820px; }
+.sq-block { margin-bottom: 16px; }
+.sq-label { font-size: 14px; font-weight: 800; color: #111110; margin-bottom: 8px; }
+.sq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sq-btn { border: 1px solid #CBD5E1; background: #fff; color: #334155; border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s; }
+.sq-btn.is-on { background: #0F4C81; border-color: #0F4C81; color: #fff; font-weight: 700; }
+.sq-foot { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.sq-input { flex: 1 1 260px; border: 1px solid #CBD5E1; border-radius: 10px; padding: 11px 14px; font-size: 13.5px; }
+.sq-submit { flex: 0 0 auto; padding: 11px 20px; border: 0; border-radius: 10px; background: #0F4C81; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.sq-submit:hover { background: #0B3A63; }
+.sq-status { margin-top: 10px; font-size: 13px; font-weight: 700; min-height: 20px; }

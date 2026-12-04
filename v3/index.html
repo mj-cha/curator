@@ -17,13 +17,14 @@
         <div class="brand-name">GOSUTEM</div>
       </div>
       <label class="search-pill" aria-label="취미 및 준비물 검색">
-        <input id="qInput" type="search" placeholder="어떤 첫 시작을 준비하나요? (수영, 필라테스, 러닝, 단백질, 캠핑...)" oninput="renderFeed()">
+        <input id="qInput" type="search" placeholder="실제 유튜버·모델명 검색 (스완스, 피닉스, 배럴, 이프랑, 오퐁, 워터양...)" oninput="renderFeed()">
         <button class="search-go" type="button" onclick="renderFeed()" aria-label="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
       </label>
       <div class="nav-right">
         <button class="nav-link hide-m" onclick="document.getElementById('avoidSec').scrollIntoView({behavior:'smooth'})">사지 마 TOP 3</button>
+        <a class="nav-link" href="../swim-landing/" onclick="if(window.GOSUTEM_TELEMETRY)this.href=window.GOSUTEM_TELEMETRY.appendUtm(this.href,'from_v3_nav')">10초 호수·설문</a>
         <div class="mode-sw">
           <button id="mPc" class="on" onclick="setMode('pc')">PC</button>
           <button id="mMob" onclick="setMode('mob')">모바일</button>
@@ -42,8 +43,8 @@
           <h1 class="hero-title">물어볼 고수는 없고,<br>끝없는 검색과 가격 비교는<br>피곤할 때.</h1>
           <p class="hero-desc">먼저 겪어 본 현직 고수의 안목으로 시행착오부터 덜어내고, 내 체형 맞춤 정석과 미개봉 중고 최종가까지 5분 만에 끝내 드립니다.</p>
           <div class="hero-actions">
-            <button class="btn-w" onclick="openStory('swim-coach')">현직 강사 수영 가방 열기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-            <button class="btn-ghost" onclick="document.getElementById('avoidSec').scrollIntoView({behavior:'smooth'})">초보 ‘사지 마’ 리스트</button>
+            <a class="btn-w" href="../swim-landing/" onclick="if(window.GOSUTEM_TELEMETRY)this.href=window.GOSUTEM_TELEMETRY.appendUtm(this.href,'from_v3_hero')" style="text-decoration:none">수영 실물 비교 · 10초 호수 판정 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <button class="btn-ghost" onclick="openStory('swim-coach')">현직 강사 가방 열기</button>
           </div>
         </div>
         <div class="hero-foot">
@@ -53,11 +54,11 @@
         </div>
       </div>
       <div class="hero-right" id="heroStage">
-        <img id="heroImg" src="./assets/swim-clean-flatlay.webp" alt="고수의 실제 가방과 장면">
+        <img id="heroImg" src="./assets/bag-ohye-beginner.webp" alt="유튜버 5인 실제 수영 가방 실물 합본">
         <div class="hero-cap">
           <div>
-            <div class="k" id="heroK">ISSUE 01 · SWIMMING ON-RAMP</div>
-            <div class="t" id="heroT">현직 수영 강사의 첫 달 가방 · 안 쓸 세 가지는 덜어내고 정석만 담다</div>
+            <div class="k" id="heroK">ISSUE 01 · REAL SWIM BAG</div>
+            <div class="t" id="heroT">물먹는오예 · 왕초보 첫 수영 실물 8종 합본 (배럴·뷰·후그·코멧)</div>
           </div>
           <div class="hero-dots" id="heroDots"></div>
         </div>
@@ -69,7 +70,7 @@
   <div class="cat-wrap">
     <div class="cat-in">
       <div class="cat-list" id="catList"></div>
-      <div class="filter-meta" id="feedCount">8개의 검증된 가방</div>
+      <div class="filter-meta" id="feedCount">6개의 실물 검증 가방</div>
     </div>
   </div>
 
@@ -88,22 +89,22 @@
   <section class="dark-band" id="avoidSec">
     <div class="dark-in">
       <div class="eyebrow"><span class="dot"></span>HONEST WARNING · SPONSOR FREE</div>
-      <h2 style="margin:10px 0 0;font-size:26px;font-weight:800;letter-spacing:-.02em">먼저 겪어 본 현직 고수들이 말린 ‘초보 사지 마’ TOP 3</h2>
+      <h2 style="margin:10px 0 0;font-size:26px;font-weight:800;letter-spacing:-.02em">수영 유튜버 5인 · 현직 강사가 말린 ‘첫 달 사지 마’ TOP 3</h2>
       <div class="dark-grid">
         <div class="avoid-card">
-          <span class="avoid-badge">수영 · 첫 달 보류 1위</span>
-          <h3>초급반 오리발 & 노패킹 선수용 수경</h3>
-          <p>구민센터 초급 1~2개월 차는 자유형 발차기만 배워 오리발 반입 자체가 제한되고, 노패킹 수경은 눈 주위 압박통으로 서랍행이 됩니다. 강사 공지 뒤에 사도 늦지 않습니다.</p>
+          <span class="avoid-badge">첫 달 보류 1위 · 5.5만~10.9만 절약</span>
+          <h3>초급반 오리발(숏핀·롱핀)</h3>
+          <p>구민체육센터 초급 1~2개월 차는 자유형·배영 발차기만 배워 오리발 반입 자체가 제한됩니다. 8주 차 강사 공지 뒤에 규격을 확인하고 사도 늦지 않습니다.</p>
         </div>
         <div class="avoid-card">
-          <span class="avoid-badge">필라테스 · 첫 달 보류 1위</span>
-          <h3>고가 브랜드 레깅스 3벌 세트 & 전용 토삭스 묶음</h3>
-          <p>체형과 수업 강도를 모른 채 압박 레깅스 세트를 사면 호흡이 답답해 손이 안 갑니다. 첫 달은 미끄럼 방지 양말 1켤레와 신축성 좋은 기본 상·하의 1벌이면 충분합니다.</p>
+          <span class="avoid-badge">첫 달 보류 2위 · 4만~7만 절약</span>
+          <h3>논패킹 선수용 수경</h3>
+          <p>고무 쿠션이 없는 논패킹 수경은 강습 스타트 때 물이 새거나 눈 주변 압박통이 생겨 결국 패킹형(스완스 발키리·피닉스 도수)으로 돌아오는 사례가 가장 많습니다.</p>
         </div>
         <div class="avoid-card">
-          <span class="avoid-badge">러닝 · 첫 달 보류 1위</span>
-          <h3>카본 플레이트 대회화 & 40만 원대 GPS 워치</h3>
-          <p>발목 근력이 잡히기 전에 탄성 강한 카본화를 신으면 정강이·무릎 통증이 오기 쉽습니다. 처음 석 달은 스마트폰 무료 앱과 발볼 맞는 데일리 쿠션화로 시작하세요.</p>
+          <span class="avoid-badge">첫 달 보류 3위 · 3만~5만 절약</span>
+          <h3>습식 타월 · 전용 워시 본통 · 하드케이스</h3>
+          <p>습식 타월은 건조기에서 굳고 쉰내가 나기 쉽습니다. 첫 달은 건식 타올(5,900원), 다이소 꿀통(1,000원), 수모 보관(0원)으로 무게와 지출을 절반으로 줄이세요.</p>
         </div>
       </div>
     </div>
@@ -137,10 +138,12 @@
 
   <div class="toast" id="toast"></div>
 </div>
-<script src="./data.js"></script>
-<script src="./data-more.js"></script>
-<script src="./data-extra.js"></script>
-<script src="./drawer.js"></script>
-<script src="./app.js"></script>
+<script src="../shared/supabase-public.js?v=20261205" onerror="void 0"></script>
+<script src="../shared/gosutem-telemetry.js?v=20261205"></script>
+<script src="./data.js?v=20261205"></script>
+<script src="./data-more.js?v=20261205"></script>
+<script src="./data-extra.js?v=20261205"></script>
+<script src="./drawer.js?v=20261205"></script>
+<script src="./app.js?v=20261205"></script>
 </body>
 </html>
