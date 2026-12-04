@@ -1,0 +1,19 @@
+{
+  "name": "고수템 GOSUTEM — 고수의 가방과 현장 노하우",
+  "short_name": "고수템",
+  "description": "광고 없이 고수의 실제 가방, 신품·중고 가격비교, 현장 노하우 앨범을 한눈에 보는 큐레이션 웹앱",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#11110F",
+  "theme_color": "#11110F",
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "share_title",
+      "text": "share_text",
+      "url": "share_url"
+    }
+  }
+}

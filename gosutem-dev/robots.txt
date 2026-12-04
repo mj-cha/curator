@@ -1,0 +1,22 @@
+# 고수템: 고수 가방 데이터는 자동 수집을 허락하지 않아요. 이용약관 참고.
+User-agent: *
+Disallow: /api/
+Disallow: /__studio/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /

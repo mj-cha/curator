@@ -1,0 +1,1 @@
+var e={swim:`sports/water/swim`,run:`sports/running`,tennis:`sports/tennis`,golf:`sports/golf`,climb:`sports/hiking`,hike:`sports/hiking`,cycle:`sports/bike`,camp:`sports/camping`,pilates:`sports/fitness`,photo:`hobby/camera`,travel:`travel`,job:`work/office`,fresh:`work/student`};export{e as t};

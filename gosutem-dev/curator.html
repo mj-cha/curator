@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고수템 미니 웹앱 · 다나와·퀘이사존·쿠팡·중고 가격비교 가방</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="curator-src/styles/curator.css">
+</head>
+<body>
+<div class="app">
+  <div class="bar">먼저 겪어 본 고수가 “초보 땐 이건 사지 마세요” 걸러내고 꼭 필요한 것만 남긴 첫 시작 아이템<br>첫 화면 외부 제휴 링크 0개 · [가격비교 열기] 시트에서만 판매처와 대가성 안내를 투명 공개합니다</div>
+  <div class="in">
+    <div class="top-row">
+      <span class="brand-tag">고수템 가격비교 · 비추천 선별 가방</span>
+      <div class="pbtns">
+        <a class="pbtn" href="https://gosutem.com">고수템 본체 ↗</a>
+        <button type="button" class="pbtn" id="sh">가방 링크 복사</button>
+      </div>
+    </div>
+    <div class="nav-stack">
+      <div class="mode-tabs" role="tablist" aria-label="보기 방식 선택">
+        <button type="button" role="tab" class="mtab" data-mode="all" aria-selected="false">전체 (18종 타일)</button>
+        <button type="button" role="tab" class="mtab" data-mode="bag" aria-selected="true">가방별 보기</button>
+      </div>
+      <div class="sub-tabs" id="sub-tabs" role="tablist" aria-label="가방 선택">
+        <button type="button" role="tab" class="stab" data-d="skin">아현동 피부짱 5종</button>
+        <button type="button" role="tab" class="stab" data-d="pet">16살 노령견 사료</button>
+        <button type="button" role="tab" class="stab" data-d="rtx">선물용 RTX 5000</button>
+        <button type="button" role="tab" class="stab" data-d="daily">일상생활</button>
+      </div>
+    </div>
+    <div id="hdr-wrap" class="hdr">
+      <h1 id="p-title"></h1>
+      <p id="p-sub"></p>
+      <div class="meta-pills" id="p-pills"></div>
+    </div>
+    <div id="anchor-box"></div>
+    <div id="nobuy-box"></div>
+    <div id="cat-box"></div>
+    <label class="sb">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8B84" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="qi" placeholder="품목·성분·판매처 검색 (휴지, 누룽지, 5070, 비판텐)">
+    </label>
+    <div class="sort-bar">
+      <span>카드의 [가격비교]를 눌러 판매처를 열거나 접어요</span>
+      <span id="sync-stamp">2026.12.03 기준 대조</span>
+    </div>
+    <div id="secs-box" class="plist"></div>
+    <div id="notes-box"></div>
+    <footer class="foot">
+      <span>고수템 미니 웹앱 (GOSUTEM) · 다나와·에누리·퀘이사존·번개장터 교차 비교</span>
+      <span>추천·비추천 분류 및 가격 정렬 순위에는 광고비·제휴 수수료 가중치가 0% 반영됩니다</span>
+    </footer>
+  </div>
+</div>
+<div class="cartbar">
+  <div class="cb-sum">
+    <b class="num" id="cb-tot">내 선택 총비용 0원</b>
+    <span class="num" id="cb-save">경로를 골라 최저가·중고 절약액을 비교하세요</span>
+  </div>
+  <a class="cb-btn" id="cb-go" href="#secs-box" target="_blank" rel="noopener">선택 판매처 열기 ↗</a>
+</div>
+<script src="curator-src/data/helpers.js"></script>
+<script src="curator-src/data/decks-skin.js"></script>
+<script src="curator-src/data/decks-pet.js"></script>
+<script src="curator-src/data/decks-rtx.js"></script>
+<script src="curator-src/data/decks-daily.js"></script>
+<script src="curator-src/data/decks-daily-more.js"></script>
+<script src="curator-src/lib/app.js"></script>
+</body>
+</html>
