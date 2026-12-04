@@ -4,6 +4,9 @@ h1,h2,h3,h4,p,ul,ol{margin:0;padding:0;list-style:none}button,input,a{font:inher
 .num{font-variant-numeric:tabular-nums}
 .app{max-width:440px;width:100%;margin:0 auto;min-height:100vh;background:#F6F5F1;padding-bottom:84px;box-shadow:0 12px 36px rgba(0,0,0,.08);overflow-x:hidden}
 @media(min-width:484px){body{padding-top:16px}.app{border-radius:22px 22px 0 0;overflow:hidden}}
+.ftc-banner{background:#FFF7CC;border-bottom:2.5px solid #D97706;padding:12px 14px;display:flex;flex-direction:column;gap:5px;text-align:left}
+.ftc-badge{align-self:flex-start;background:#B42318;color:#FFF;font-size:12px;font-weight:800;line-height:1.2;padding:3px 8px;border-radius:5px;letter-spacing:-.01em}
+.ftc-text{font-size:15px;font-weight:800;line-height:1.45;color:#9A1B12;letter-spacing:-.02em}
 .bar{background:#11110F;color:#EAE8E3;font-size:11px;line-height:1.45;padding:7px 12px;text-align:center}
 .in{padding:12px 12px 0;display:flex;flex-direction:column;gap:11px;min-width:0}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -84,8 +87,10 @@ h1,h2,h3,h4,p,ul,ol{margin:0;padding:0;list-style:none}button,input,a{font:inher
 .ob-toggle.is-open .ob-tl span{color:#CFCBC2}
 .ob-tr{flex:none;font-size:11px;font-weight:800;color:#0F5132;background:#E6F2EC;padding:4px 8px;border-radius:6px;white-space:nowrap}
 .ob-toggle.is-open .ob-tr{background:#D4FF34;color:#11110F}
-.ob-body{display:none;grid-template-columns:minmax(0,1fr);gap:6px;padding-top:2px;min-width:0}
+.ob-body{display:none;grid-template-columns:minmax(0,1fr);gap:6px;padding-top:4px;min-width:0}
 .ob-body.is-open{display:grid}
+.ob-ftc{background:#FFF7CC;border:1.5px solid #D97706;color:#9A1B12;border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:700;line-height:1.48}
+.ob-ftc b{font-weight:800;color:#B42318}
 .olist{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
 .orow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;border-radius:9px;border:1px solid #E6E3DC;background:#FAF9F6;min-width:0}
 .orow.on{background:#F0F9F4;border-color:#0F5132}

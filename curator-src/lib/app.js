@@ -5,7 +5,7 @@
   var won = window.CURATOR_HELPERS.won;
   var DECKS = window.CURATOR_DECKS;
 
-  var FTC_NOTICE = '<div class="ob-ftc"><b>[경제적 이해관계 안내]</b> 아래 구매처 중 <b>[제휴]</b> 표기 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다. 단, 정렬 순위는 수수료·광고비와 무관하게 배송비·단위당 최저가순(다나와·에누리·중고·0원 대안 포함)으로만 고정됩니다.</div>';
+  var FTC_NOTICE = '<div class="ob-ftc"><b>[쿠팡 파트너스 안내]</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. (추천·가격 비교는 수수료·광고비와 무관하게 배송비 포함 신품·중고·0원 대안을 함께 비교합니다)</div>';
 
   var BAG_META = {
     skin: { short: "아현동 피부짱 5종", order: 1 },
@@ -28,7 +28,7 @@
     daily: { d1: 0, d4: 0, d5: 0, d6: 3, d3: 2, d2: 2 }
   };
 
-  /* DEC-65: 첫 진입 화면 외부 제휴 링크 0개 유지 — 사용자가 [가격비교 열기]를 누를 때만 시트와 상단 대가성 문구 노출 */
+  /* 상단 최상단 대가성 배너 상시 노출 + 카드별 가격비교 시트는 클릭 시 열림 */
   var openMap = {};
 
   function calcBar(d) {
@@ -61,6 +61,7 @@
   }
 
   function renderAll() {
+    document.title = "[쿠팡 파트너스] 고수템 전체 큐레이션 (18종) · 가격비교";
     $("p-title").textContent = "고수템 전체 큐레이션 · 2열 실물 사진 타일 (18종)";
     $("p-sub").textContent = "피부짱 5종 · 16살 노령견 3종 · 선물용 RTX 5000 4종 · 일상생활(휴지·누룽지·식단) 6종까지, 타일을 누르면 다채널 최저가·중고 가격비교 시트가 열립니다.";
     $("p-pills").innerHTML = '<span class="mpill hi">첫 화면 제휴 링크 0개</span><span class="mpill">전체 4개 가방 · 18종 실물</span><span class="mpill">0원 대안·중고 시세 포함</span>';
@@ -111,6 +112,7 @@
     if (mode === "all") { renderAll(); return; }
     $("secs-box").className = "plist";
     var d = DECKS[cur] || DECKS.skin;
+    document.title = "[쿠팡 파트너스] " + d.title + " · 고수템";
     $("p-title").textContent = d.title;
     $("p-sub").textContent = d.sub;
     $("p-pills").innerHTML = d.pills.map(function (p, i) { return '<span class="mpill' + (i === 0 ? " hi" : "") + '">' + p + "</span>"; }).join("");
@@ -152,7 +154,7 @@
         var qbar = it.qlinks ? '<div class="qbar"><span>실시간 시세 직통:</span>' + it.qlinks.map(function (ql) { return '<a class="qlink" href="' + ql[1] + '" target="_blank" rel="noopener">' + ql[0] + " ↗</a>"; }).join("") + "</div>" : "";
         bodyHtml = '<div class="ob-body is-open">' + FTC_NOTICE + '<div class="olist">' + it.offers.map(function (o, idx) {
           var on = selIdx === idx;
-          return '<div class="orow' + (on ? " on" : "") + '"><div class="or-left" data-pick="' + it.id + ":" + idx + '"><span class="or-rad"></span><div class="or-txt"><div class="or-title"><span>' + o.k + '</span><span class="obadge' + (o.bCls ? " " + o.bCls : "") + '">' + o.b + '</span></div><span class="or-sub">' + o.sub + '</span></div></div><div class="or-right"><span class="or-price num">' + o.pTxt + "</span>" + (o.u ? '<a class="or-go' + (o.bCls === "aff" ? "" : " sub") + '" href="' + o.u + '" target="_blank" rel="' + (o.bCls === "aff" ? "sponsored noopener" : "noopener") + '">' + o.cta + " ↗</a>" : "") + "</div></div>";
+          return '<div class="orow' + (on ? " on" : "") + '"><div class="or-left" data-pick="' + it.id + ":" + idx + '"><span class="or-rad"></span><div class="or-txt"><div class="or-title"><span>' + o.k + '</span><span class="obadge' + (o.bCls ? " " + o.bCls : "") + '">' + o.b + '</span></div><span class="or-sub">' + o.sub + '</span></div></div><div class="or-right"><span class="or-price num">' + o.pTxt + "</span>" + (o.u ? '<a class="or-go' + (o.bCls === "aff" ? "" : " sub") + '" href="' + o.u + '" target="_blank" rel="' + (o.bCls === "aff" || o.u.indexOf("link.coupang.com") > -1 ? "sponsored noopener" : "noopener") + '">' + o.cta + " ↗</a>" : "") + "</div></div>";
         }).join("") + "</div>" + qbar + "</div>";
       }
       return '<article class="pcard' + (isItemOn ? " is-picked" : "") + '"><div class="ptop"><div class="pi"><img src="' + src(it.img) + '" alt="' + it.name + '" width="96" height="96"></div><div class="pinfo"><div class="badges"><span class="lbl' + (it.lblCls ? " " + it.lblCls : "") + '">' + it.lbl + '</span><span class="src-b">' + it.src + "</span></div><h3>" + it.name + '</h3><p class="pspec">' + it.spec + '</p></div></div><div class="ptip"><span class="ptip-who">' + (it.who || "고수 검증 의견") + '</span><p class="ptip-ctx">' + it.tip + '</p><em class="ptip-warn">' + it.warn + '</em></div><button type="button" class="ob-toggle' + (isOpen ? " is-open" : "") + '" data-tog="' + it.id + '" aria-expanded="' + isOpen + '"><div class="ob-tl"><b>어디서 살까요? · 최저가 구매처 비교 (' + it.offers.length + "곳)</b><span>" + (it.sum || "") + '</span></div><span class="ob-tr">' + (isOpen ? "가격비교 접기 ▴" : "가격비교 열기 ▾") + "</span></button>" + bodyHtml + "</article>";
